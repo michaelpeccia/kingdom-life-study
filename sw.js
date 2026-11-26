@@ -19,7 +19,7 @@
    The build id below is stamped in by build_web.py from a hash of the files
    themselves, so a deploy that changes nothing does not evict anybody's cache. */
 
-const BUILD = "4b9e7fe240c9";
+const BUILD = "063c9b903886";
 const SHELL = 'kls-shell-' + BUILD;
 const LEX   = 'kls-lex-'   + BUILD;
 const BOOKS = 'kls-books';
@@ -28,9 +28,9 @@ const HAND  = 'kls-handouts';
 const PRECACHE = [
   "./",
   "index.html",
-  "styles.css?v=4b9e7fe240c9",
-  "app.js?v=4b9e7fe240c9",
-  "web.js?v=4b9e7fe240c9",
+  "styles.css?v=063c9b903886",
+  "app.js?v=063c9b903886",
+  "web.js?v=063c9b903886",
   "manifest.webmanifest",
   "packs/manifest.json",
   "topics.json",

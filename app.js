@@ -472,7 +472,7 @@ const TOPIC_SECTIONS = [
   ['Set Apart Living',             ['why-we-dont-eat-pig', 'tithe', 'walk-by-the-spirit']],
   ['Prophecy and Revelation',             ['we-do-not-go-up', 'heaven-comes-to-earth', 'the-resurrection-our-glorified-bodies', 'two-witnesses-and-the-144000']],
   ['Unholy Days',             ['halloween']],
-  ['Spiritual Warfare',            ['armor-of-elohim', 'the-jezebel-spirit']],
+  ['Spiritual Warfare',            ['armor-of-elohim', 'chaos-monsters-in-scripture', 'the-jezebel-spirit']],
 ];
 
 /* Prayers live on their own screen off the Library, not inside Further
