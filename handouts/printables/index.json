@@ -104,6 +104,70 @@
       "group": "Bookmarks",
       "pdf": "bible-emergency-numbers-bookmark.pdf",
       "bytes": 94832
+    },
+    {
+      "id": "coloring-sabbath",
+      "title": "Sabbath",
+      "subtitle": "The Seventh Day",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-sabbath.pdf",
+      "bytes": 768680
+    },
+    {
+      "id": "coloring-passover",
+      "title": "Passover",
+      "subtitle": "Yah Passes Over",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-passover.pdf",
+      "bytes": 758933
+    },
+    {
+      "id": "coloring-unleavened-bread",
+      "title": "Unleavened Bread",
+      "subtitle": "Seven Days Without Leaven",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-unleavened-bread.pdf",
+      "bytes": 814645
+    },
+    {
+      "id": "coloring-yom-teruah",
+      "title": "Yom Teruah",
+      "subtitle": "The Day of Trumpets",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-yom-teruah.pdf",
+      "bytes": 694005
+    },
+    {
+      "id": "coloring-yom-kippur",
+      "title": "Yom Kippur",
+      "subtitle": "The Day of Atonement",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-yom-kippur.pdf",
+      "bytes": 711712
+    },
+    {
+      "id": "coloring-sukkot",
+      "title": "Sukkot",
+      "subtitle": "The Feast of Tabernacles",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-sukkot.pdf",
+      "bytes": 946462
+    },
+    {
+      "id": "coloring-hanukkah",
+      "title": "Hanukkah",
+      "subtitle": "The Feast of Dedication (not commanded)",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-hanukkah.pdf",
+      "bytes": 898205
+    },
+    {
+      "id": "coloring-purim",
+      "title": "Purim",
+      "subtitle": "The Story of Queen Esther (not commanded)",
+      "group": "Kids Coloring Pages",
+      "pdf": "coloring-purim.pdf",
+      "bytes": 758640
     }
   ]
 }
