@@ -464,13 +464,13 @@ const BOOK_ALIASES = {
 
 const TOPIC_SECTIONS = [
   ['Grace and the Instructions',   ['we-establish-the-torah']],
-  ['Who Yahshua Is',               ['yahshua-is-yhwh', 'aleph-and-tav', 'yahshua-is-the-father']],
+  ['Who Yahshua Is',               ['yahshua-is-yhwh', 'aleph-and-tav', 'yahshua-is-the-father', 'when-was-yahshua-born']],
   ['The Covenant and Who You Are', ['the-marriage-covenant', 'who-you-are']],
   ['Marriage and Family',          ['yhwhs-design-for-marriage', 'husbands-love-your-wives', 'wives-submit-to-your-husbands', 'instructions-for-the-man-of-the-house', 'instructions-for-the-woman-of-the-house', 'narcissistic-abuse', 'sex-before-marriage', 'polygamy', 'a-womans-flow']],
   ['The Sabbath',                  ['the-seventh-day', 'sabbath-fire-and-food', 'when-does-the-day-begin']],
-  ['Appointed Times',              ['the-sabbath', 'the-seven-feasts', 'passover', 'unleavened-bread', 'firstfruits', 'shavuot', 'yom-teruah', 'the-day-of-atonement', 'the-feast-of-tabernacles']],
+  ['Appointed Times',              ['the-sabbath', 'the-seven-feasts', 'passover', 'unleavened-bread', 'firstfruits', 'shavuot', 'yom-teruah', 'the-day-of-atonement', 'the-feast-of-tabernacles', 'why-was-yahshua-at-hanukkah']],
   ['Set Apart Living',             ['why-we-dont-eat-pig', 'tithe', 'walk-by-the-spirit']],
-  ['Prophecy and Revelation',             ['we-do-not-go-up', 'heaven-comes-to-earth', 'the-resurrection-our-glorified-bodies', 'two-witnesses-and-the-144000']],
+  ['Prophecy and Revelation',             ['we-do-not-go-up', 'heaven-comes-to-earth', 'the-resurrection-our-glorified-bodies', 'two-witnesses-and-the-144000', 'the-second-exodus']],
   ['Unholy Days',             ['halloween']],
   ['Spiritual Warfare',            ['armor-of-elohim', 'chaos-monsters-in-scripture', 'the-jezebel-spirit']],
 ];
