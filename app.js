@@ -957,7 +957,7 @@ function showVerseBar(){
   // The concordance works on one verse at a time; say so by disabling it rather
   // than quietly acting on whichever verse happens to be first.
   const words = $('#vb-actions button[data-act="words"], .vb-actions button[data-act="words"]');
-  if (words) words.disabled = topic || vs.length !== 1;
+  if (words) words.disabled = topic ? !topicRefs().length : vs.length !== 1;
 
   bar.hidden = false;
 }
@@ -1150,22 +1150,112 @@ async function wordsSheet(v, ref){
       : inBible()
         ? 'The word list for this book could not be loaded, so tapping searches the lexicon by meaning.'
         : 'This book has no word-level tagging installed, so tapping searches the lexicon by meaning.'));
-    const p = el('p','vtext');
-    let wi = -1;
-    words.forEach(tok => {
-      if (/^\s+$/.test(tok)){ p.append(document.createTextNode(tok)); return; }
-      wi++;
-      const clean = tok.replace(/[^A-Za-z'-]/g,'');
-      const span = el('span','w', tok);
-      const tag = tags && tags.find(t => t[0]===wi);
-      if (tag) span.classList.add('tag');
-      if (clean){
-        const idx = wi;
-        span.onclick = () => tag ? showStrong(tag[1]) : lexSearch(clean, true);
+    body.append(wordLine(text, tags));
+    // No tags here: offer the same verse in the WEB, where the words are tagged.
+    if (!tags || !tags.length){
+      const alt = webRefFor(v);
+      if (alt){
+        const b = el('button','ghost', `Hebrew & Greek words in ${alt.ref} (WEB)`);
+        b.onclick = () => refWordsSheet(alt.ref, {note: alt.note});
+        body.append(b);
       }
-      p.append(span);
+    }
+  });
+}
+
+/* The WEB verse that matches the one on screen, when the screen has no tags.
+   Septuagint Psalms move to their Hebrew number; Jeremiah from chapter 25 on is
+   in a different order in the Greek, so it has no reliable match. */
+function webRefFor(v){
+  if (inBible()){
+    if (Bible.apoc) return null;
+    if (Bible.lxx){
+      if (Bible.book === 'Jeremiah' && Bible.chapter >= 25) return null;
+      if (Bible.book === 'Psalms'){
+        const heb = String(hebrewPsalm(Bible.chapter)).split('–')[0];
+        return {ref: `Psalms ${heb}:${v}`, note: 'Psalm verse numbers can differ by one between the Greek and the Hebrew. Check that this is the same verse.'};
+      }
+      return {ref: `${Bible.book} ${Bible.chapter}:${v}`, note: 'These are the Hebrew words behind the World English Bible wording of this verse, not the Greek of the Septuagint.'};
+    }
+    return null;
+  }
+  const title = State.book && State.book.title;
+  if (title && scriptureCache && canonBook(title, scriptureCache.books))
+    return {ref: `${canonBook(title, scriptureCache.books)} ${State.chapter}:${v}`};
+  return null;
+}
+
+/* One verse as tappable words: tagged words open their Hebrew or Greek entry,
+   the rest search the lexicon by meaning. tags are [wordIndex, Strong's] pairs
+   counted over the raw WEB text. */
+function wordLine(text, tags){
+  const p = el('p','vtext');
+  let wi = -1;
+  String(text).split(/(\s+)/).forEach(tok => {
+    if (/^\s+$/.test(tok)){ p.append(document.createTextNode(tok)); return; }
+    wi++;
+    const clean = tok.replace(/[^A-Za-z'-]/g,'');
+    const span = el('span','w', tok);
+    const tag = tags && tags.find(t => t[0]===wi);
+    if (tag) span.classList.add('tag');
+    if (clean) span.onclick = () => tag ? showStrong(tag[1]) : lexSearch(clean, true);
+    p.append(span);
+  });
+  return p;
+}
+
+/* Hebrew and Greek words for any reference, wherever it shows in the app: a
+   passage popup, a handout, a devotional, a Kingdom Ask source. The words come
+   from the World English Bible and its word tags, verse by verse. */
+const WORDS_MAX = 12;
+async function refWordsSheet(ref, opts = {}){
+  const m = String(ref).match(/^(.+?)\s+(\d{1,3})(?::(.+))?$/);
+  const s = await loadScripture();
+  if (!s) return toast('Install the World English Bible first (Read the Bible)');
+  const book = m && canonBook(m[1], s.books);
+  const ch = book && s.books[book][String(m[2])];
+  if (!ch) return toast(`${ref} isn't in the World English Bible`);
+  const chNum = +m[2];
+  let nums = verseNums(m[3]);
+  if (!nums.length) nums = Object.keys(ch).map(Number).sort((x,y) => x-y);
+  nums = nums.filter(v => ch[String(v)]);
+  const shown = nums.slice(0, WORDS_MAX);
+  await loadLex();
+  const tags = await Promise.all(shown.map(v => bibleTagsFor(book, chNum, v).catch(() => null)));
+  sheet(opts.title || `${ref}: Hebrew & Greek`, body => {
+    if (opts.note) body.append(el('p','hint', opts.note));
+    body.append(el('p','hint', tags.some(t => t && t.length)
+      ? 'Tap an underlined word to open its Hebrew or Greek entry. Other words search the lexicon by meaning.'
+      : 'The word list for this book could not be loaded, so tapping searches the lexicon by meaning.'));
+    shown.forEach((v, i) => {
+      if (shown.length > 1) body.append(el('p','kicker words-vn', `${book} ${chNum}:${v}`));
+      body.append(wordLine(ch[String(v)], tags[i]));
     });
-    body.append(p);
+    if (nums.length > shown.length){
+      const more = el('button','ghost', `Open ${book} ${chNum} for the rest`);
+      more.onclick = () => { closeSheet(); openBibleChapter(book, chNum, {verse: nums[shown.length], text: 'web'}); };
+      body.append(more);
+    }
+    body.append(el('p','hint','World English Bible'));
+  });
+}
+
+/* Every reference inside the selected paragraphs of a handout or devotional. */
+function topicRefs(){
+  const refs = [];
+  State.selected.forEach(i => $$(`.unit[data-i="${i}"] a.reflink[data-ref]`)
+    .forEach(a => { if (!refs.includes(a.dataset.ref)) refs.push(a.dataset.ref); }));
+  return refs;
+}
+function pickRefWords(refs){
+  if (refs.length === 1) return refWordsSheet(refs[0]);
+  sheet('Hebrew & Greek', body => {
+    body.append(el('p','hint','Which passage?'));
+    refs.forEach(r => {
+      const b = el('button','ghost', r);
+      b.onclick = () => refWordsSheet(r);
+      body.append(b);
+    });
   });
 }
 
@@ -2229,6 +2319,7 @@ function memberSheet(what, onUnlock){
 }
 window.KLMembers = Members;
 window.KLMemberSheet = memberSheet;
+window.KLWords = { passage: r => showPassage(r), words: r => refWordsSheet(r) };
 window.KLApoc = { open: (b, c) => openApocChapter(b, c), wipe: () => apocWipe() };
 
 function askSheet(){
@@ -2807,6 +2898,11 @@ async function showPassage(ref){
     const row = el('div','row');
     const inWeb = m && scriptureCache && canonBook(m[1], scriptureCache.books);
     if (inWeb && scriptureCache.books[inWeb][String(chNum)]){
+      const w = el('button','ghost','Hebrew & Greek words');
+      w.onclick = () => refWordsSheet(ref);
+      row.append(w);
+    }
+    if (inWeb && scriptureCache.books[inWeb][String(chNum)]){
       const r = el('button','ghost','Read in the Bible');
       r.onclick = () => { closeSheet(); openBibleChapter(inWeb, chNum, {verse: nums[0] || null}); };
       row.append(r);
@@ -2877,7 +2973,11 @@ function topicAction(act){
     copyText(`${topicSelectionText()}\n\n${t.title} — ${topicUrl(t)}`,
              vs.length > 1 ? `Copied ${vs.length} paragraphs` : 'Copied');
   }
-  else if (act === 'words') toast('The concordance works on the scripture in a book');
+  else if (act === 'words'){
+    const refs = topicRefs();
+    if (refs.length) pickRefWords(refs);
+    else toast('Select a paragraph with a scripture reference');
+  }
   else if (act === 'clear'){ setHighlight(null); hideVerseBar(); toast('Cleared'); }
 }
 

@@ -716,3 +716,6 @@ body.scrolling .chapnav{opacity:.28}
 /* Apocrypha: locked books look dimmed until the subscription is on */
 .apoc-books button.locked{opacity:.72}
 .apoc-books button.locked .bb-name::after{content:" 🔒";font-size:.8em}
+
+/* Hebrew & Greek for a passage: one heading per verse */
+.words-vn{margin:14px 0 2px}
