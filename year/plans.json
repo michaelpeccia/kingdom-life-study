@@ -74,5 +74,190 @@
    "name": "The Eighth Day",
    "ref": "Leviticus 23:36"
   }
+ },
+ "common": [
+  {
+   "kicker": "COVENANT READINGS",
+   "heading": "Read Aloud",
+   "collapsed": true,
+   "blocks": [
+    {
+     "t": "p",
+     "v": "The Shema (Deuteronomy 6:4-9)",
+     "k": "yr-common-0-0"
+    },
+    {
+     "t": "p",
+     "v": "The Lord's Prayer (Matthew 6:9-13)",
+     "k": "yr-common-0-1"
+    },
+    {
+     "t": "p",
+     "v": "The Aaronic Blessing (Numbers 6:24-26)",
+     "k": "yr-common-0-2"
+    }
+   ]
+  },
+  {
+   "kicker": "ANCIENT PATH PRAYER",
+   "heading": "Pray This in Full",
+   "collapsed": true,
+   "blocks": [
+    {
+     "t": "p",
+     "v": "Beloved father, Elohim of Abraham, Isaac and Jacob,",
+     "k": "yr-common-1-0"
+    },
+    {
+     "t": "p",
+     "v": "I come to you as humbly as I know how.",
+     "k": "yr-common-1-1"
+    },
+    {
+     "t": "p",
+     "v": "Please forgive me when I have wronged you, and others with my words, thoughts, and deeds.",
+     "k": "yr-common-1-2"
+    },
+    {
+     "t": "p",
+     "v": "Forgive me, Father, of my shortcomings, my failures, my unrighteousness.",
+     "k": "yr-common-1-3"
+    },
+    {
+     "t": "p",
+     "v": "Hide your face from my sins and block out all my iniquities and remember my sins no more.",
+     "k": "yr-common-1-4"
+    },
+    {
+     "t": "p",
+     "v": "Do not cast me away from Your presence, and do not take Your Holy Spirit from me.",
+     "k": "yr-common-1-5"
+    },
+    {
+     "t": "p",
+     "v": "Restore to me the joy of Your deliverance and give me your Shalom.",
+     "k": "yr-common-1-6"
+    },
+    {
+     "t": "p",
+     "v": "Please give me a sound mind with wisdom and discernment.",
+     "k": "yr-common-1-7"
+    },
+    {
+     "t": "p",
+     "v": "Create in me a clean heart, and renew a right spirit within me.",
+     "k": "yr-common-1-8"
+    },
+    {
+     "t": "p",
+     "v": "Let the words of my mouth and the meditation of my heart be pleasing before You, O Yahshua, my rock and my redeemer.",
+     "k": "yr-common-1-9"
+    },
+    {
+     "t": "p",
+     "v": "Please write your instructions on my heart and mind.",
+     "k": "yr-common-1-10"
+    },
+    {
+     "t": "p",
+     "v": "Hold my hand and guide me to walk in your ways, and to be a witness to all I encounter with the fruit of the Spirit which is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.",
+     "k": "yr-common-1-11"
+    },
+    {
+     "t": "p",
+     "v": "Help me to be an over comer, Father, help me to see myself as you see me.",
+     "k": "yr-common-1-12"
+    },
+    {
+     "t": "p",
+     "v": "Protect my spouse, my children, my family, my loved ones, and myself from all our enemies both physical and spiritual.",
+     "k": "yr-common-1-13"
+    },
+    {
+     "t": "p",
+     "v": "I Break, reject, denounce, renounce, revoke and sever ALL oaths, pacts, vows, curses, jinxes, vexes, spells, hexes, handshakes, covenants, obligations, assignments, and entrapments from the enemy on every single level and of all cults and evil entities both physical and spiritual, and all secret societies, bonds and attachments from my family and me and our home.",
+     "k": "yr-common-1-14"
+    },
+    {
+     "t": "p",
+     "v": "Put a hedge of protection around us that no harm will over take us.",
+     "k": "yr-common-1-15"
+    },
+    {
+     "t": "p",
+     "v": "Please provide for our physical needs and bless us with good health and protection while we walk this earth.",
+     "k": "yr-common-1-16"
+    },
+    {
+     "t": "p",
+     "v": "Nourish our spirit with your truth and shalom.",
+     "k": "yr-common-1-17"
+    },
+    {
+     "t": "p",
+     "v": "Please Father, don't let me or my family be deceived like so many people seem to be with the strong delusion. For your truth is beautiful, your truth is life!",
+     "k": "yr-common-1-18"
+    },
+    {
+     "t": "p",
+     "v": "Show my family and me the ancient path where the good way is, help us to walk in it and give us rest for our soul in Yahshua's name I pray and ask.",
+     "k": "yr-common-1-19"
+    }
+   ]
+  }
+ ],
+ "cards": {
+  "about": "Share cards are drawn by the app. Each entry names a background (bg); the photo is year/bg/<bg>.jpg. A missing photo falls back to the plain navy card. The logo is year/bg/logo.png (transparent PNG). focus gives where the subject sits in a photo (0 to 1 across, 0 to 1 down), so the square crop keeps it in. dim sets how dark the shading is for one photo (default 0.42).",
+  "folder": "year/bg/",
+  "logo": "year/bg/logo.png",
+  "focus": {
+   "sunrise": [
+    0.78,
+    0.5
+   ],
+   "pillar": [
+    0.72,
+    0.5
+   ],
+   "bush": [
+    0.66,
+    0.6
+   ],
+   "door": [
+    0.68,
+    0.55
+   ],
+   "lamb": [
+    0.4,
+    0.5
+   ],
+   "fire": [
+    0.52,
+    0.45
+   ],
+   "lamp": [
+    0.55,
+    0.5
+   ],
+   "vine": [
+    0.6,
+    0.5
+   ],
+   "matzah": [
+    0.6,
+    0.55
+   ],
+   "mountain": [
+    0.55,
+    0.4
+   ],
+   "rainbow": [
+    0.5,
+    0.35
+   ]
+  },
+  "dim": {
+   "rainbow": 0.12
+  }
  }
 }

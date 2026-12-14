@@ -3688,9 +3688,10 @@ function devotionalTools(t){
     const data = {title: (t.series === 'armor' ? 'Armor of Elohim, ' : t.series === 'year' ? 'Through the Year, ' : 'Kingdom Life Daily Devotional, ') + t.title,
                   text: t.shareText};
     try {
-      const r = await fetch(t.card);
-      if (r.ok && navigator.canShare){
-        const blob = await r.blob();
+      // Through the Year draws its card on the phone; the other devotionals ship a PNG.
+      const r = t.series === 'year' && window.KLYearCard ? null : await fetch(t.card);
+      const blob = r ? (r.ok ? await r.blob() : null) : await window.KLYearCard(t);
+      if (blob && navigator.canShare){
         const file = new File([blob], (t.series || 'day') + String(t.day).padStart(2,'0') + '.png',
                               {type:'image/png'});
         if (navigator.canShare({files:[file]})) data.files = [file];

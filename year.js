@@ -154,6 +154,12 @@ function resolve(plan, b){
     r.label = f.name;
     r.readings = [f.ref].filter(Boolean);
     r.feast = true;
+    // The plan's own reading for this day still shows, so Bible in a Year and
+    // Proverb + Psalm readers don't lose chapters on feast days.
+    if (plan === 'bible'){
+      const e = file.entries[String(b.yearDay)] || {};
+      r.planReadings = e.readings || [];
+    } else if (plan === 'proverbs') r.planReadings = proverbsFor(b);
     return r;
   }
   if (plan === 'bible'){
@@ -194,6 +200,10 @@ function asTopic(r){
   if (!sections.some(s => s.kicker === "TODAY'S STEP"))
     sections.push({kicker: "TODAY'S STEP", heading: 'One Thing Today',
                    blocks: [{t: 'p', k: 'step', v: e.step || 'Write down one thing YHWH showed you in today\'s reading, and one way you will walk it out today.'}]});
+  if (r.planReadings && r.planReadings.length)
+    sections.push({kicker: 'ALSO IN YOUR PLAN', heading: 'Today\'s ' + r.planTitle + ' reading',
+                   blocks: [{t: 'l', items: r.planReadings, k: 'plan-' + b.m + '-' + b.d}]});
+  (Y.plans.common || []).forEach(s => sections.push(s));
   const subtitle = e.subtitle || r.label || r.theme || r.planTitle || '';
   return {
     id: topicId(r.plan, b),
@@ -204,6 +214,8 @@ function asTopic(r){
     lede: e.lede || '',
     note: e.note || '',
     card: e.card || '',
+    bg: e.bg || '', cardVerse: e.cardVerse || '', cardRef: e.cardRef || '', line: e.line || '',
+    cardKicker: r.feast ? r.label : bWords(b),
     shareText: e.shareText || ((e.lede ? e.lede + '\n\n' : '') +
       'Through the Year, ' + bWords(b) + '\n\nhttps://app.kingdom-life-ministry.com'),
     sections
@@ -233,6 +245,83 @@ async function openFromId(id){
   await openDay(yr.on(+m[3], +m[4]));
   return true;
 }
+
+
+/* ── share cards ──────────────────────────────────────────────────────────
+   Drawn on the phone when someone taps Share, so only the background photos
+   are hosted, not a picture for every day. year/bg/<bg>.jpg behind the text,
+   the real logo from year/bg/logo.png, and the plain navy card when a photo
+   isn't there yet. */
+function loadImg(src){
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null);
+    i.src = src + '?v=' + (window.BUILD || 1); });
+}
+function wrap(ctx, text, maxW){
+  const words = text.split(/\s+/), lines = []; let cur = '';
+  words.forEach(w => { const t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur);
+  return lines;
+}
+async function makeCard(t){
+  const S = 1080, c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d');
+  const dir = (Y.plans && Y.plans.cards && Y.plans.cards.folder) || 'year/bg/';
+  const [bg, logo] = await Promise.all([t.bg ? loadImg(dir + t.bg + '.jpg') : null,
+                                        loadImg((Y.plans && Y.plans.cards && Y.plans.cards.logo) || dir + 'logo.png')]);
+  if (bg){
+    const k = Math.max(S / bg.width, S / bg.height), w = bg.width * k, h = bg.height * k;
+    const f = ((Y.plans && Y.plans.cards && Y.plans.cards.focus) || {})[t.bg] || [0.5, 0.5];
+    const ox = Math.min(0, Math.max(S - w, S / 2 - f[0] * w)), oy = Math.min(0, Math.max(S - h, S / 2 - f[1] * h));
+    x.drawImage(bg, ox, oy, w, h);
+    const dim = ((Y.plans && Y.plans.cards && Y.plans.cards.dim) || {})[t.bg];
+    x.fillStyle = 'rgba(12,14,34,' + (dim != null ? dim : 0.42) + ')'; x.fillRect(0, 0, S, S);
+    const sh = x.createLinearGradient(0, 0, 0, S);
+    sh.addColorStop(0, 'rgba(8,10,26,0)'); sh.addColorStop(0.45, 'rgba(8,10,26,0.38)'); sh.addColorStop(1, 'rgba(8,10,26,0.05)');
+    x.fillStyle = sh; x.fillRect(0, 0, S, S);
+  } else {
+    const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#1b1a40'); g.addColorStop(1, '#0a0a14');
+    x.fillStyle = g; x.fillRect(0, 0, S, S);
+  }
+  const v = x.createRadialGradient(S/2, S/2, S*0.25, S/2, S/2, S*0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+  x.fillStyle = v; x.fillRect(0, 0, S, S);
+  x.strokeStyle = 'rgba(200,160,90,0.85)'; x.lineWidth = 2; x.strokeRect(46, 46, S - 92, S - 92);
+
+  const serif = 'Georgia, "DejaVu Serif", "Times New Roman", serif';
+  const sans = '"Helvetica Neue", Arial, "DejaVu Sans", sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 12;
+  x.fillStyle = '#e6c27a'; x.font = '500 30px ' + sans;
+  const kick = (t.cardKicker || '').toUpperCase().split('').join(String.fromCharCode(8202));
+  x.fillText(kick, S/2, 140);
+
+  // Text lives between the kicker and the logo row, so the two never touch.
+  const verse = t.cardVerse || '', maxW = S - 220, TOP = 185, ROOM = 545;
+  x.font = 'italic 32px ' + serif; const tail = wrap(x, t.line || '', S - 260);
+  let size = 64, lines, lh, block;
+  for (; size >= 32; size -= 2){
+    x.font = size + 'px ' + serif; lines = wrap(x, verse, maxW); lh = size * 1.28;
+    block = lines.length * lh + 56 + 50 + tail.length * 44;
+    if (block <= ROOM) break;
+  }
+  let y = TOP + Math.max(0, (ROOM - block) / 2) + size * 0.9;
+  x.fillStyle = '#f4ede0'; x.font = size + 'px ' + serif;
+  lines.forEach(l => { x.fillText(l, S/2, y); y += lh; });
+  x.fillStyle = '#e6c27a'; x.font = '30px ' + sans; x.fillText(t.cardRef || '', S/2, y + 8);
+  y += 46;
+  x.shadowBlur = 0; x.fillRect(S/2 - 90, y, 180, 2); x.shadowBlur = 12;
+  y += 52;
+  x.fillStyle = '#f4ede0'; x.font = 'italic 32px ' + serif;
+  tail.forEach(l => { x.fillText(l, S/2, y); y += 44; });
+
+  x.shadowBlur = 0;
+  if (logo){ const lw = 200, lh2 = logo.height * lw / logo.width; x.drawImage(logo, 84, S - 84 - lh2, lw, lh2); }
+  x.fillStyle = '#e6c27a'; x.font = '26px ' + sans; x.textAlign = 'right';
+  x.fillText('app.kingdom-life-ministry.com', S - 86, S - 96);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+window.KLYearCard = makeCard;
 
 /* ── the screen ───────────────────────────────────────────────────────── */
 async function renderYear(){
