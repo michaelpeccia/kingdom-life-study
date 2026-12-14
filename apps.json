@@ -1,4 +1,5 @@
 {
+ "about": "status: live (opens play), testing (opens tester, or play), web (opens web), soon (shown, not tappable yet). To launch an app, fill in its play/tester link and change status.",
  "apps": [
   {
    "id": "sabbath-feast",
@@ -16,6 +17,24 @@
    "icon": "🛡️",
    "status": "web",
    "web": "https://ready.kingdom-life-ministry.com/"
+  },
+  {
+   "id": "kingdom-games",
+   "name": "Kingdom Games",
+   "sub": "Seven ad-free Bible games for the whole family",
+   "icon": "🎮",
+   "status": "soon",
+   "tester": "",
+   "play": ""
+  },
+  {
+   "id": "shout-it-out",
+   "name": "Shout It Out: Bible Edition",
+   "sub": "The Bible party game: give the clues, your team shouts the answer",
+   "icon": "📣",
+   "status": "soon",
+   "tester": "",
+   "play": ""
   }
  ]
 }

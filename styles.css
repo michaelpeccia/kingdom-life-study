@@ -719,3 +719,6 @@ body.scrolling .chapnav{opacity:.28}
 
 /* Hebrew & Greek for a passage: one heading per verse */
 .words-vn{margin:14px 0 2px}
+
+/* More from Kingdom Life: apps not out yet */
+.hub-btn.app-soon{opacity:.8}

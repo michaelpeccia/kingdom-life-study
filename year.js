@@ -511,17 +511,21 @@ async function renderApps(){
   if (!apps.length){ host.append(mk('p', 'empty', 'Connect once to see our other apps.')); return; }
   const nav = mk('div', 'hub-nav');
   apps.forEach(a => {
+    const soon = a.status === 'soon';
     const url = a.status === 'live' ? a.play : a.status === 'testing' ? (a.tester || a.play) : a.web;
-    if (!url) return;
+    if (!url && !soon) return;
     const btn = mk('button', 'hub-btn');
     const icon = mk('span', 'hub-icon', a.icon || '📱'); icon.setAttribute('aria-hidden', 'true');
     const text = mk('span', 'hub-text');
     const note = a.status === 'testing' ? ' · Testing now: tap to join as a tester'
-               : a.status === 'live' ? ' · Get it on Google Play' : '';
+               : a.status === 'live' ? ' · Get it on Google Play'
+               : soon ? ' · Coming soon to Google Play' : '';
     text.append(mk('b', null, a.name), mk('i', null, (a.sub || '') + note));
-    const goArrow = mk('span', 'hub-go', '↗'); goArrow.setAttribute('aria-hidden', 'true');
+    const goArrow = mk('span', 'hub-go', soon ? '' : '↗'); goArrow.setAttribute('aria-hidden', 'true');
     btn.append(icon, text, goArrow);
-    btn.onclick = () => (K().openLink ? K().openLink(url) : window.open(url, '_blank'));
+    if (soon) btn.classList.add('app-soon');
+    btn.onclick = () => soon ? say('Coming soon to Google Play. Check back here.')
+                             : (K().openLink ? K().openLink(url) : window.open(url, '_blank'));
     nav.append(btn);
   });
   host.append(nav);
