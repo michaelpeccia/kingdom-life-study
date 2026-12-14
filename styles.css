@@ -656,3 +656,9 @@ body.scrolling .chapnav{opacity:.28}
 #view-year .dev-sq.feast{border-style:dashed;border-width:2px}
 .year-time{font:inherit;padding:8px 10px;border-radius:10px;margin-left:8px}
 .year-about{margin-top:18px}
+
+/* Through the Year: month stepper */
+.year-nav{display:flex;align-items:center;gap:10px}
+.year-nav h3{flex:1;text-align:center;margin:0}
+.year-nav button{min-width:44px;font-size:1.3em;padding:4px 12px}
+.year-nav button:disabled{opacity:.35}

@@ -324,6 +324,7 @@ async function makeCard(t){
 window.KLYearCard = makeCard;
 
 /* ── the screen ───────────────────────────────────────────────────────── */
+let VIEW = null;   // the month the board is showing, when it isn't this one
 async function renderYear(){
   const host = $id('year-body');
   if (!host) return;
@@ -361,14 +362,41 @@ async function renderYear(){
   });
   host.append(seg);
 
-  host.append(mk('h3', 'rule', 'This month'));
+  // The board opens on this month; ‹ and › step to any month, across the
+  // turn of the year, so people can read back or look ahead.
+  let vgy = VIEW ? VIEW.gy : b.gy, vm = VIEW ? VIEW.m : b.m;
+  let vyr = yearOf(vgy);
+  if (!vyr || !vyr.months[vm - 1]){ VIEW = null; vgy = b.gy; vm = b.m; vyr = yearOf(vgy); }
+  const isNow = vgy === b.gy && vm === b.m;
+  const step = dir => {
+    let gy = vgy, m = vm + dir;
+    if (m < 1){ const py = yearOf(gy - 1); if (!py) return null; gy--; m = py.months.length; }
+    else if (m > vyr.months.length){ if (!yearOf(gy + 1)) return null; gy++; m = 1; }
+    return {gy, m};
+  };
+  const nav = mk('div', 'year-nav');
+  const prev = mk('button', 'go', '‹'), next = mk('button', 'go', '›');
+  prev.setAttribute('aria-label', 'Previous month'); next.setAttribute('aria-label', 'Next month');
+  const pv = step(-1), nx = step(1);
+  prev.disabled = !pv; next.disabled = !nx;
+  prev.onclick = () => { VIEW = pv; renderYear(); };
+  next.onclick = () => { VIEW = nx; renderYear(); };
+  const title = mk('h3', 'rule', isNow ? 'This month' : 'Month ' + vm + (vm === 1 ? ' (Aviv)' : ''));
+  nav.append(prev, title, next);
+  host.append(nav);
+  if (!isNow) host.append(mk('p', 'hint year-starts', 'Starts ' + dateWords(vyr.months[vm - 1]) + (vyr.months[vm - 1] > today ? ' (predicted)' : '')));
+  if (!isNow){
+    const back = mk('button', 'go', 'Back to this month');
+    back.onclick = () => { VIEW = null; renderYear(); };
+    const r2 = mk('div', 'topic-tools'); r2.append(back); host.append(r2);
+  }
   const grid = mk('div', 'dev-grid');
-  const yr = yearOf(b.gy);
-  for (let d = 1; d <= b.len; d++){
-    const n = yr.months[b.m - 1] + d - 1;
-    const rec = K().devRec(p.plan + '-' + b.gy + '-' + pad(b.m) + '-' + pad(d), 'year');
-    const sq = mk('button', 'dev-sq' + (rec.done ? ' done' : '') + (n === today ? ' today' : '') + (yr.feasts[n] ? ' feast' : ''), String(d));
-    sq.setAttribute('aria-label', 'Month ' + b.m + ', day ' + d + (yr.feasts[n] ? ', a feast day' : '') + (rec.done ? ', completed' : ''));
+  const vstart = vyr.months[vm - 1], vlen = (vyr.months[vm] || vyr.end) - vstart;
+  for (let d = 1; d <= vlen; d++){
+    const n = vstart + d - 1;
+    const rec = K().devRec(p.plan + '-' + vgy + '-' + pad(vm) + '-' + pad(d), 'year');
+    const sq = mk('button', 'dev-sq' + (rec.done ? ' done' : '') + (n === today ? ' today' : '') + (vyr.feasts[n] ? ' feast' : ''), String(d));
+    sq.setAttribute('aria-label', 'Month ' + vm + ', day ' + d + (vyr.feasts[n] ? ', a feast day' : '') + (rec.done ? ', completed' : ''));
     sq.onclick = () => openDay(n);
     grid.append(sq);
   }
