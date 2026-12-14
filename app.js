@@ -397,7 +397,7 @@ function setTitle(view){
                apps:'More from Kingdom Life',
                connect:'Connect with us', search:'Search', marks:'Marks', lex:'Concordance',
                bible:'Read the Bible'};
-  if (view==='bibleread'){ t.textContent=`${Bible.book} ${Bible.chapter}`; s.textContent=SCRIPTURE.title; return; }
+  if (view==='bibleread'){ t.textContent=`${Bible.book} ${Bible.chapter}`; s.textContent=Bible.apoc ? APOC_TITLE : Bible.lxx ? LXX.title : SCRIPTURE.title; return; }
   if (map[view]) { t.textContent = map[view]; s.textContent=''; return; }
   if (view==='book'){ t.textContent=b?b.title:''; s.textContent=b?`${b.chapterCount} chapters`:''; return; }
   if (view==='front'){ t.textContent=b?b.title:''; s.textContent='Front matter'; return; }
@@ -454,6 +454,66 @@ const SCRIPTURE = {
   bytes:   4230133,
   url:     'https://raw.githubusercontent.com/michaelpeccia/kingdom-life-packs/main/scripture-web.json',
 };
+
+/* ── the Septuagint ──────────────────────────────────────────────────────
+   The LXX2012 Old Testament (public domain), built by build_lxx.py into the
+   same layout as the WEB text and stored beside it. The Greek has Kyrios
+   (Lord); YHWH is restored where the Hebrew has the name. Psalms keep the
+   Greek numbers. LXX2012 has no Nehemiah, so that book reads from the WEB.
+   Marks made in the LXX get their own id (bible-lxx-<book>) so a highlight
+   on LXX Psalm 22 never lands on WEB Psalm 22. */
+const LXX = {
+  id:      'scripture-lxx',
+  title:   'Septuagint (LXX2012)',
+  url:     'https://raw.githubusercontent.com/michaelpeccia/kingdom-life-packs/main/scripture-lxx.json',
+  note:    'The Greek text says Kyrios (Lord). Kingdom Life Ministry has restored YHWH where the ' +
+           'Hebrew has the name; the Greek itself does not contain it.',
+};
+let lxxCache = null;
+async function loadLxx(){
+  if (lxxCache) return lxxCache;
+  const v = await DB.get(LXX.id);
+  if (v && v.books) lxxCache = v;
+  return lxxCache;
+}
+const lxxInstalled = () => State.installed.includes(LXX.id);
+let bibleText = LS.get('bibleText', 'web');           // which text the reader shows for the OT
+function setBibleText(id){ bibleText = id; LS.set('bibleText', id); }
+const lxxHas = book => !!(lxxCache && lxxCache.books[book]);
+
+async function installLxx(btn){
+  const label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = 'Downloading…'; }
+  try {
+    const r = await fetch(LXX.url, {cache:'no-store'});
+    if (!r.ok) throw new Error('the download failed (HTTP ' + r.status + ')');
+    const data = await r.json();
+    if (!data || !data.books || !data.books.Genesis) throw new Error('that file is not the Septuagint text');
+    await DB.put(LXX.id, data);
+    lxxCache = data;
+    if (!State.installed.includes(LXX.id)) State.installed.push(LXX.id);
+    LS.set('installed', State.installed);
+    State.versions[LXX.id] = data.version || 1;
+    toast('Septuagint installed');
+    return true;
+  } catch(e){
+    if (btn){ btn.disabled = false; btn.textContent = label; }
+    toast('Install failed — ' + e.message);
+    return false;
+  }
+}
+
+/* Greek Psalm number -> the Hebrew (and English Bible) number */
+function hebrewPsalm(n){
+  n = +n;
+  if (n <= 8 || n >= 148) return String(n);
+  if (n === 9)   return '9–10';
+  if (n <= 112)  return String(n + 1);
+  if (n === 113) return '114–115';
+  if (n <= 115)  return '116';
+  if (n <= 145)  return String(n + 1);
+  return '147';
+}
 
 /* Names the handouts use that differ from the book names in the text. */
 const BOOK_ALIASES = {
@@ -832,7 +892,7 @@ function renderVerse(pack, ch, v, text){
    "bible-<book>" (bible-genesis, bible-1-john) so it never collides with a
    study book of the same name. */
 const inBible  = () => State.mode === 'bible';
-const curId    = () => inBible() ? bibleId(Bible.book) : State.book.id;
+const curId    = () => inBible() ? (Bible.apoc ? apocBibleId(Bible.book) : Bible.lxx ? lxxBibleId(Bible.book) : bibleId(Bible.book)) : State.book.id;
 const curTitle = () => inBible() ? Bible.book : State.book.title;
 const curCh    = () => inBible() ? Bible.chapter : State.chapter;
 function reopenAt(v){
@@ -917,8 +977,7 @@ function setHighlight(id){
 
 function verseText(v, raw = false){
   if (inBible()){
-    const ch = scriptureCache && scriptureCache.books[Bible.book]
-      && scriptureCache.books[Bible.book][String(Bible.chapter)];
+    const ch = bibleChapterText(Bible.book, Bible.chapter);
     const t = ch ? (ch[String(v)] || '') : '';
     return raw ? t : shownText(Bible.book, Bible.chapter, v, t);
   }
@@ -1079,11 +1138,15 @@ async function wordsSheet(v, ref){
   const lex = await loadLex();
   const text = verseText(v, true);   // word tags count words in the installed text
   const words = text.split(/(\s+)/);
-  const tags = inBible() ? await bibleTagsFor(Bible.book, Bible.chapter, v)
+  const tags = inBible() ? (Bible.lxx || Bible.apoc ? null : await bibleTagsFor(Bible.book, Bible.chapter, v))
                          : tagsFor(State.chapter, v);
   sheet(ref, body => {
     body.append(el('p','hint', tags
       ? 'Tap an underlined word to open its Hebrew or Greek entry. Other words search the lexicon by meaning.'
+      : inBible() && Bible.apoc
+        ? 'The Hebrew and Greek word list covers the 66 books, so in the Apocrypha tapping searches the lexicon by meaning.'
+      : inBible() && Bible.lxx
+        ? 'The Hebrew and Greek word list follows the World English Bible wording, so in the Septuagint tapping searches the lexicon by meaning.'
       : inBible()
         ? 'The word list for this book could not be loaded, so tapping searches the lexicon by meaning.'
         : 'This book has no word-level tagging installed, so tapping searches the lexicon by meaning.'));
@@ -1259,7 +1322,7 @@ function runSearch(){
    study, keyed by the paragraph's own key. The id says which, and everything
    else here is the same list it always was. */
 function markTitle(id){
-  if (isBibleId(id)) return bibleBookOf(id) || id;
+  if (isBibleId(id)) return (bibleBookOf(id) || id) + (isLxxId(id) ? ' (LXX)' : isApocId(id) ? ' (Apocrypha)' : '');
   const t = topicOf(id);
   if (t) return t.title;
   const p = State.packs[id];
@@ -1268,7 +1331,8 @@ function markTitle(id){
 function markText(id, c, v){
   if (isBibleId(id)){
     const b = bibleBookOf(id);
-    return shownText(b, c, v, (b && scriptureCache.books[b][String(c)] && scriptureCache.books[b][String(c)][String(v)]) || '');
+    const ch = b && bibleChapterText(b, c, isApocId(id) ? 'apoc' : isLxxId(id));
+    return shownText(b, c, v, (ch && ch[String(v)]) || '');
   }
   const t = topicOf(id);
   if (t){
@@ -1282,8 +1346,17 @@ async function openMark(id, c, v){
   if (isTopicId(id)) return openTopicAt(id, v);
   if (isBibleId(id)){
     await loadScripture();
+    if (isApocId(id)){
+      const b = bibleBookOf(id);
+      return b ? openApocChapter(b, +c, {verse:+v}) : null;
+    }
+    if (isLxxId(id)){
+      await loadLxx();
+      const b = bibleBookOf(id);
+      return b ? openBibleChapter(b, +c, {verse:+v, text:'lxx'}) : toast('Install the Septuagint first');
+    }
     const b = bibleBookOf(id);
-    return b ? openBibleChapter(b, +c, {verse:+v}) : toast('Install the World English Bible first');
+    return b ? openBibleChapter(b, +c, {verse:+v, text:'web'}) : toast('Install the World English Bible first');
   }
   if (State.book?.id !== id) await openBook(id, true);
   openChapter(+c, +v);
@@ -1292,6 +1365,8 @@ async function openMark(id, c, v){
 function renderMarks(){
   // Bible marks read their text from the stored Bible, so load it once first
   if (!scriptureCache && scriptureInstalled()){ loadScripture().then(() => scriptureCache && renderMarks()); }
+  if (!lxxCache && lxxInstalled()){ loadLxx().then(() => lxxCache && renderMarks()); }
+  apocMarkedBooks().filter(b => !apocCache[b]).forEach(b => apocFromDevice(b).then(ch => ch && renderMarks()));
   const tab = ($('#marks-tabs button.on')||{}).dataset?.tab || 'bookmarks';
   const box = $('#marks-body'); box.innerHTML='';
   if (tab==='bookmarks'){
@@ -2068,6 +2143,93 @@ function askTopicId(file){
     .map(s => s.toLowerCase());
   return tries.find(id => State.topics.some(t => t.id === id)) || null;
 }
+
+/* ── Kingdom Life subscription: sign-in and locked content ────────────────
+   The members service on kingdom-ai signs people in with a 6-digit email
+   code and says whether they subscribe. Paid text (the Apocrypha for now,
+   later the audio and extra Ask questions) is only ever sent by that server,
+   never kept in the public repos. The sign-in token stays on this device. */
+const MEMBERS_URL = 'https://members.kingdom-life-ministry.com';
+const Members = {
+  get token(){ try { return localStorage.getItem('kl:member-token') || ''; } catch(e){ return ''; } },
+  set token(v){ try { v ? localStorage.setItem('kl:member-token', v) : localStorage.removeItem('kl:member-token'); } catch(e){} },
+  get email(){ try { return localStorage.getItem('kl:member-email') || ''; } catch(e){ return ''; } },
+  set email(v){ try { v ? localStorage.setItem('kl:member-email', v) : localStorage.removeItem('kl:member-email'); } catch(e){} },
+  member: null,                       // null until checked, then true or false
+  async call(path, opts = {}){
+    const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+    if (this.token) headers.Authorization = 'Bearer ' + this.token;
+    const r = await fetch(MEMBERS_URL + path, Object.assign({}, opts, {headers}));
+    let d = {}; try { d = await r.json(); } catch(e){}
+    if (r.status === 401 && this.token){ this.token = ''; this.member = null; }
+    if (!r.ok){ const err = new Error(d.detail || 'The subscription server could not be reached.'); err.status = r.status; throw err; }
+    return d;
+  },
+  async check(){
+    if (!this.token){ this.member = false; return false; }
+    try { const d = await this.call('/me'); this.member = !!d.member; this.email = d.email; }
+    catch(e){ if (e.status === 401) this.member = false; }
+    return !!this.member;
+  },
+  async signOut(){ try { await this.call('/auth/logout', {method: 'POST'}); } catch(e){} this.token = ''; this.member = false; }
+};
+
+/* The sheet shown on anything locked. It signs people in, or tells a signed-in
+   person who isn't subscribed how to become one. onUnlock runs once they are in. */
+function memberSheet(what, onUnlock){
+  sheet('Kingdom Life Subscription', body => {
+    const say = (cls, msg) => body.append(el('p', cls, msg));
+    const done = async () => { closeSheet(); if (onUnlock) onUnlock(); };
+    if (Members.token && Members.member){ done(); return; }
+    say('hint', (what ? what + ' is' : 'This is') + ' part of the Kingdom Life subscription, along with the audio Bible and extra Kingdom Ask questions.');
+    if (Members.token){
+      say('hint', 'You are signed in as ' + Members.email + ', but this email isn\'t subscribed yet.');
+      const contact = el('button', 'primary', 'Ask about subscribing');
+      contact.onclick = () => { location.href = 'mailto:michaelbenyah@kingdom-life-ministry.com?subject=' +
+        encodeURIComponent('Kingdom Life subscription') + '&body=' + encodeURIComponent('My app email is ' + Members.email); };
+      const recheck = el('button', 'go', 'I just subscribed, check again');
+      recheck.onclick = async () => { if (await Members.check()) done(); else toast('Not switched on yet'); };
+      const out = el('button', 'go', 'Sign out');
+      out.onclick = async () => { await Members.signOut(); memberSheet(what, onUnlock); };
+      const row = el('div', 'topic-tools'); row.append(recheck, out);
+      body.append(contact, row);
+      return;
+    }
+    say('hint', 'Already subscribed? Sign in with your email. We\'ll send you a 6-digit code, with no password to remember.');
+    const f = el('div', 'field');
+    const em = el('input'); em.type = 'email'; em.placeholder = 'Your email'; em.autocomplete = 'email'; em.value = Members.email;
+    const code = el('input'); code.inputMode = 'numeric'; code.placeholder = '6-digit code'; code.maxLength = 6; code.autocomplete = 'one-time-code';
+    code.hidden = true;
+    f.append(em, code);
+    const btn = el('button', 'primary', 'Email me a code');
+    const msg = el('p', 'ask-msg');
+    let sent = false;
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        if (!sent){
+          const email = em.value.trim();
+          if (!email){ toast('Type your email first'); return; }
+          await Members.call('/auth/start', {method: 'POST', body: JSON.stringify({email})});
+          sent = true; Members.email = email.toLowerCase();
+          code.hidden = false; em.readOnly = true; code.focus();
+          btn.textContent = 'Sign in';
+          msg.textContent = 'Check your email (and the spam folder) for the code from Kingdom Life Ministry.';
+        } else {
+          const d = await Members.call('/auth/verify', {method: 'POST', body: JSON.stringify({email: Members.email, code: code.value})});
+          Members.token = d.token; Members.email = d.email; Members.member = !!d.member;
+          if (d.member){ toast('Signed in'); done(); }
+          else memberSheet(what, onUnlock);
+        }
+      } catch(e){ msg.textContent = e.message; }
+      finally { btn.disabled = false; }
+    };
+    body.append(f, btn, msg);
+  });
+}
+window.KLMembers = Members;
+window.KLMemberSheet = memberSheet;
+window.KLApoc = { open: (b, c) => openApocChapter(b, c), wipe: () => apocWipe() };
 
 function askSheet(){
   sheet('Ask a Question', body => {
@@ -2871,10 +3033,28 @@ const bookSlug = name => String(name).toLowerCase().replace(/\s+/g, '-');
 const BIBLE_PREFIX = 'bible-';
 const isBibleId = id => String(id).startsWith(BIBLE_PREFIX);
 const bibleId   = book => BIBLE_PREFIX + bookSlug(book);
+const LXX_PREFIX = BIBLE_PREFIX + 'lxx-';
+const isLxxId    = id => String(id).startsWith(LXX_PREFIX);
+const lxxBibleId = book => LXX_PREFIX + bookSlug(book);
+const APOC_PREFIX = BIBLE_PREFIX + 'apoc-';
+const isApocId    = id => String(id).startsWith(APOC_PREFIX);
+const apocBibleId = book => APOC_PREFIX + bookSlug(book);
 function bibleBookOf(id){
-  if (!scriptureCache) return null;
-  const slug = String(id).slice(BIBLE_PREFIX.length);
-  return Object.keys(scriptureCache.books).find(b => bookSlug(b) === slug) || null;
+  if (isApocId(id)){
+    const slug = String(id).slice(APOC_PREFIX.length);
+    return (APOC_BOOKS.find(([b]) => bookSlug(b) === slug) || [null])[0];
+  }
+  const lxx = isLxxId(id);
+  const src = lxx ? lxxCache : scriptureCache;
+  if (!src) return null;
+  const slug = String(id).slice((lxx ? LXX_PREFIX : BIBLE_PREFIX).length);
+  return Object.keys(src.books).find(b => bookSlug(b) === slug) || null;
+}
+/* The verses of a chapter in whichever text the reader is showing. */
+function bibleChapterText(book, c, lxx = Bible.apoc ? 'apoc' : Bible.lxx){
+  if (lxx === 'apoc') return (apocCache[book] && apocCache[book][String(c)]) || null;
+  const src = lxx ? lxxCache : scriptureCache;
+  return (src && src.books[book] && src.books[book][String(c)]) || null;
 }
 
 /* ── word tags for the whole Bible ────────────────────────────────────────
@@ -3039,6 +3219,7 @@ async function renderBible(){
   };
   part('Old Testament', books.slice(0, 39));
   part('New Testament', books.slice(39));
+  apocPart(box);
   box.append(el('p','hint',
     'Books marked ♪ have audio. Audio streams when you have signal, or save a book ' +
     'to your device from its chapter list to listen offline.'));
@@ -3073,22 +3254,38 @@ async function bibleChapterSheet(book){
 
 /* ── one chapter ── */
 async function openBibleChapter(book, chNum, opts={}){
+  if (APOC_NAMES.has(book)) return openApocChapter(book, chNum, opts);
   const s = await loadScripture(); if (!s) return go('bible');
-  const ch = s.books[book] && s.books[book][String(chNum)];
-  if (!ch) return;
+  if (opts.text) setBibleText(opts.text);
+  if (lxxInstalled()) await loadLxx();
   const books = Object.keys(s.books);
-  const total = Object.keys(s.books[book]).length;
-  Bible.book = book; Bible.chapter = chNum;
+  const isOT = books.indexOf(book) < 39;
+  const lxx = bibleText === 'lxx' && isOT && lxxHas(book);
+  const src = lxx ? lxxCache : s;
+  if (!src.books[book]) return;
+  // switching texts can leave a chapter number the other text does not have
+  chNum = Math.min(chNum, Object.keys(src.books[book]).length);
+  const ch = src.books[book][String(chNum)];
+  if (!ch) return;
+  const total = Object.keys(src.books[book]).length;
+  const countIn = b => Object.keys((bibleText === 'lxx' && lxxHas(b) ? lxxCache : s).books[b]).length;
+  Bible.book = book; Bible.chapter = chNum; Bible.lxx = lxx; Bible.apoc = false;
   State.mode = 'bible'; hideVerseBar();
   LS.set('bibleLast', {book, chapter: chNum});
   markSeen('bible-' + bookSlug(book), chNum);
   bibleTags(book);                       // fetch the word list while they read
 
   const box = $('#bibleread-body'); box.innerHTML = '';
-  box.append(el('p','kicker', SCRIPTURE.title));
-  box.append(el('h2','chapter', `${book} ${chNum}`));
-  box.append(playerBar());
-  box.append(voiceRow());
+  box.append(el('p','kicker', lxx ? LXX.title : SCRIPTURE.title));
+  box.append(el('h2','chapter', lxx && book === 'Psalms' && hebrewPsalm(chNum) !== String(chNum)
+    ? `Psalm ${chNum} (Hebrew ${hebrewPsalm(chNum)})` : `${book} ${chNum}`));
+  if (isOT) box.append(textRow(book, chNum));
+  if (lxx) box.append(el('p','hint lxx-note', LXX.note +
+    (book === 'Psalms' ? ' Psalms use the Greek numbers; the Hebrew number is shown beside them.' : '')));
+  else if (isOT && bibleText === 'lxx' && lxxCache)
+    box.append(el('p','hint lxx-note', `The Septuagint download has no ${book}, so this is the World English Bible.`));
+  if (lxx) box.append(el('p','hint', 'Audio follows the World English Bible. Switch to WEB to listen.'));
+  else { box.append(playerBar()); box.append(voiceRow()); }
 
   const tools = el('div','bible-tools');
   const find = el('button','ghost','🔍 Search the Bible');
@@ -3099,7 +3296,7 @@ async function openBibleChapter(book, chNum, opts={}){
   box.append(tools);
   box.append(el('p','hint bible-tip','Tap a verse to highlight, note, bookmark, copy, or see its Hebrew and Greek words.'));
 
-  const id = bibleId(book);
+  const id = lxx ? lxxBibleId(book) : bibleId(book);
   Object.keys(ch).map(Number).sort((a,b) => a-b).forEach(v => {
     const d = el('div','verse');
     d.dataset.v = v;
@@ -3119,7 +3316,7 @@ async function openBibleChapter(book, chNum, opts={}){
   });
 
   const prev = chNum > 1 ? [book, chNum-1]
-    : (books.indexOf(book) > 0 ? (b => [b, Object.keys(s.books[b]).length])(books[books.indexOf(book)-1]) : null);
+    : (books.indexOf(book) > 0 ? (b => [b, countIn(b)])(books[books.indexOf(book)-1]) : null);
   const next = chNum < total ? [book, chNum+1]
     : (books.indexOf(book) < books.length-1 ? [books[books.indexOf(book)+1], 1] : null);
   Bible.prev = prev; Bible.next = next;
@@ -3131,7 +3328,7 @@ async function openBibleChapter(book, chNum, opts={}){
   nb.disabled = !next; nb.onclick = () => next && openBibleChapter(next[0], next[1]);
   nav.append(pb, nb);
   box.append(nav);
-  if (hasAudio(book) !== false) box.append(audioSaveRow(book, total));
+  if (!lxx && hasAudio(book) !== false) box.append(audioSaveRow(book, total));
 
   $('#prev-ch').disabled = !prev;
   $('#next-ch').disabled = !next;
@@ -3147,8 +3344,192 @@ async function openBibleChapter(book, chNum, opts={}){
   }
 
   // if a chapter was playing, keep listening on the one just opened
-  if (opts.play || Player.playing()) playChapter(book, chNum);
+  if (!lxx && (opts.play || Player.playing())) playChapter(book, chNum);
   else paintPlayer();
+}
+
+/* ── the Apocrypha (Kingdom Life subscription) ────────────────────────────
+   LXX2012, public domain. The text is never in the public repos: the members
+   server sends a book only to a signed-in subscriber, and the app keeps it on
+   the device so it reads offline. If the subscription ends, the next check
+   online removes the stored books. Marks use their own ids (bible-apoc-...). */
+const APOC_TITLE = 'Apocrypha (LXX2012)';
+const APOC_NOTE = 'LXX2012, public domain. The Greek has Kyrios (Lord); Kingdom Life Ministry shows YHWH ' +
+  'where Lord refers to the Most High. The Greek itself does not contain the name.';
+const APOC_BOOKS = [['Tobit',14],['Judith',16],['Wisdom of Solomon',19],['Sirach',51],['Baruch',5],
+  ['Letter of Jeremiah',1],['Song of the Three Young Men',1],['Susanna',1],['Bel and the Dragon',1],
+  ['1 Maccabees',16],['2 Maccabees',15],['1 Esdras',9],['Prayer of Manasseh',1],['3 Maccabees',7],
+  ['4 Maccabees',18],['Psalm 151',1]];
+const APOC_NAMES = new Set(APOC_BOOKS.map(([b]) => b));
+const apocCache = {};
+const apocKey = book => 'apoc:' + book;
+
+async function apocFromDevice(book){
+  if (apocCache[book]) return apocCache[book];
+  try { const v = await DB.get(apocKey(book)); if (v && v.chapters) return (apocCache[book] = v.chapters); } catch(e){}
+  return null;
+}
+async function apocWipe(){
+  for (const [b] of APOC_BOOKS){ delete apocCache[b]; try { await DB.del(apocKey(b)); } catch(e){} }
+}
+function apocMarkedBooks(){
+  const ids = new Set([...State.marks.bookmarks.map(m => m.book),
+    ...Object.keys(State.marks.highlights).map(k => k.split(':')[0])]);
+  return [...ids].filter(isApocId).map(bibleBookOf).filter(Boolean);
+}
+
+/* Subscribers get the book; everyone else gets the sign-in sheet. */
+async function apocBook(book){
+  if (navigator.onLine !== false && Members.token){
+    const ok = await Members.check();
+    if (!ok && Members.member === false){ await apocWipe(); }
+  }
+  const have = await apocFromDevice(book);
+  if (have && Members.member !== false) return have;
+  if (!Members.token || !Members.member) return null;
+  const d = await Members.call('/apocrypha/book/' + encodeURIComponent(book));
+  try { await DB.put(apocKey(book), {chapters: d.chapters, at: Date.now()}); } catch(e){}
+  return (apocCache[book] = d.chapters);
+}
+async function apocOpen(book, then){
+  try {
+    const ch = await apocBook(book);
+    if (ch) return then(ch);
+  } catch(e){ return toast(e.message); }
+  memberSheet('The Apocrypha', () => apocOpen(book, then));
+}
+
+function apocPart(box){
+  const unlocked = Members.member === true;
+  box.append(el('h3','rule', 'Apocrypha' + (unlocked ? '' : ' 🔒')));
+  box.append(el('p','hint', unlocked
+    ? 'From the Septuagint (LXX2012). Part of your Kingdom Life subscription.'
+    : 'From the Septuagint (LXX2012): Tobit, Judith, Sirach, the Maccabees and more. Part of the Kingdom Life subscription.'));
+  const g = el('div','bible-books apoc-books');
+  APOC_BOOKS.forEach(([name, chapters]) => {
+    const btn = el('button', unlocked ? null : 'locked');
+    btn.dataset.book = name;
+    btn.append(el('span', 'bb-name', name));
+    btn.append(el('span', 'bb-ch', chapters === 1 ? '1 chapter' : `${chapters} chapters`));
+    btn.onclick = () => apocOpen(name, () => apocChapterSheet(name));
+    g.append(btn);
+  });
+  box.append(g);
+  if (Members.token && Members.member === null) Members.check().then(ok => { if (ok && State.view === 'bible') renderBible(); });
+}
+
+function apocChapterSheet(book){
+  const n = (APOC_BOOKS.find(([b]) => b === book) || [0, 1])[1];
+  if (n === 1) return openApocChapter(book, 1);
+  sheet(book, body => {
+    const g = el('div','grid');
+    for (let c = 1; c <= n; c++){
+      const b = el('button', null, String(c));
+      if (Bible.apoc && Bible.book === book && Bible.chapter === c) b.classList.add('here');
+      else if (readMarker(apocBibleId(book), c)) b.classList.add('read');
+      b.onclick = () => { closeSheet(); openApocChapter(book, c); };
+      g.append(b);
+    }
+    body.append(g);
+  });
+}
+
+async function openApocChapter(book, chNum, opts = {}){
+  let chapters;
+  try { chapters = await apocBook(book); } catch(e){ return toast(e.message); }
+  if (!chapters) return memberSheet('The Apocrypha', () => openApocChapter(book, chNum, opts));
+  const total = Object.keys(chapters).length;
+  chNum = Math.max(1, Math.min(chNum, total));
+  const ch = chapters[String(chNum)]; if (!ch) return;
+  Bible.book = book; Bible.chapter = chNum; Bible.lxx = false; Bible.apoc = true;
+  State.mode = 'bible'; hideVerseBar();
+  markSeen(apocBibleId(book), chNum);
+
+  const box = $('#bibleread-body'); box.innerHTML = '';
+  box.append(el('p','kicker', APOC_TITLE));
+  box.append(el('h2','chapter', `${book} ${chNum}`));
+  box.append(el('p','hint lxx-note', APOC_NOTE));
+  const tools = el('div','bible-tools');
+  const mine = el('button','ghost','❏ My marks');
+  mine.onclick = () => { renderMarks(); go('marks'); };
+  tools.append(mine);
+  box.append(tools);
+  box.append(el('p','hint bible-tip','Tap a verse to highlight, note, bookmark, or copy.'));
+
+  const id = apocBibleId(book);
+  Object.keys(ch).map(Number).sort((a,b) => a-b).forEach(v => {
+    const d = el('div','verse');
+    d.dataset.v = v;
+    const hl = State.marks.highlights[vkey(id, chNum, v)];
+    if (hl) d.dataset.hl = hl;
+    d.append(el('span','vn', String(v)));
+    d.append(document.createTextNode(ch[String(v)]));
+    const bm = State.marks.bookmarks.find(b => b.book===id && b.chapter===chNum && b.verse===v);
+    if (bm){
+      const m = el('span','bm', bm.note ? '✎' : '❏');
+      if (bm.note) m.onclick = e => { e.stopPropagation(); noteSheet(v, bm.ref || `${book} ${chNum}:${v}`); };
+      d.append(m);
+    }
+    d.onclick = () => selectVerse(v, d);
+    box.append(d);
+  });
+
+  // previous and next run through the Apocrypha in order, using books already on the device
+  const i = APOC_BOOKS.findIndex(([b]) => b === book);
+  const prev = chNum > 1 ? [book, chNum-1] : (i > 0 ? [APOC_BOOKS[i-1][0], APOC_BOOKS[i-1][1]] : null);
+  const next = chNum < total ? [book, chNum+1] : (i < APOC_BOOKS.length-1 ? [APOC_BOOKS[i+1][0], 1] : null);
+  Bible.prev = prev; Bible.next = next;
+  const nav = el('div','bible-nav');
+  const pb = el('button','ghost', prev ? `‹ ${prev[0]} ${prev[1]}` : '');
+  pb.disabled = !prev; pb.onclick = () => prev && openApocChapter(prev[0], prev[1]);
+  const nb = el('button','ghost', next ? `${next[0]} ${next[1]} ›` : '');
+  nb.disabled = !next; nb.onclick = () => next && openApocChapter(next[0], next[1]);
+  nav.append(pb, nb);
+  box.append(nav);
+  $('#prev-ch').disabled = !prev;
+  $('#next-ch').disabled = !next;
+  $('#prev-num').textContent = prev ? prev[1] : '';
+  $('#next-num').textContent = next ? next[1] : '';
+
+  go('bibleread', {replace: State.view === 'bibleread'});
+  if (opts.verse){
+    const n = box.querySelector(`.verse[data-v="${opts.verse}"]`);
+    if (n) setTimeout(() => { n.scrollIntoView({block:'center'}); n.classList.add('found'); }, 60);
+  }
+  paintPlayer();
+}
+
+/* WEB / Septuagint switch, shown on Old Testament chapters */
+function textRow(book, chNum){
+  const row = el('div','text-row');
+  row.append(el('span','hint','Text:'));
+  [['web','WEB'], ['lxx','Septuagint']].forEach(([id, name]) => {
+    const b = el('button', bibleText === id ? 'chip on' : 'chip', name);
+    b.onclick = async () => {
+      if (id === 'lxx' && !lxxInstalled()){
+        if (!navigator.onLine) return toast('Connect to the internet once to download the Septuagint');
+        if (!await installLxx(b)) return;
+      }
+      // the same verses sit under a different Psalm number in the Greek
+      let c = chNum;
+      if (book === 'Psalms') c = id === 'lxx' ? greekPsalm(chNum) : +String(hebrewPsalm(chNum)).split('–')[0];
+      setBibleText(id);
+      openBibleChapter(book, c, {keepScroll: book !== 'Psalms'});
+    };
+    row.append(b);
+  });
+  return row;
+}
+/* Hebrew Psalm number -> the Greek number */
+function greekPsalm(n){
+  n = +n;
+  if (n <= 9 || n >= 148) return n;
+  if (n === 10) return 9;
+  if (n <= 113) return n - 1;
+  if (n === 114 || n === 115) return 113;
+  if (n === 116) return 114;
+  if (n <= 146) return n - 1;
+  return 146;
 }
 
 /* ── the player ───────────────────────────────────────────────────────────

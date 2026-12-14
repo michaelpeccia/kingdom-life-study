@@ -703,3 +703,16 @@ body.scrolling .chapnav{opacity:.28}
 }
 .hub-grid .hub-btn .hub-go{position:absolute;top:12px;right:12px;font-size:18px}
 @media (min-width:720px){.hub-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* WEB / Septuagint switch on Old Testament chapters */
+.text-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.text-row .hint{margin:0}
+.text-row .chip{flex:1;padding:8px 10px;border:1px solid var(--rule,#ccc);border-radius:999px;
+  background:transparent;font:600 14px system-ui,sans-serif;color:var(--navy)}
+.text-row .chip.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.text-row .chip.on::after{content:"  ✓";color:var(--gold)}
+.lxx-note{font-size:13px}
+
+/* Apocrypha: locked books look dimmed until the subscription is on */
+.apoc-books button.locked{opacity:.72}
+.apoc-books button.locked .bb-name::after{content:" 🔒";font-size:.8em}
