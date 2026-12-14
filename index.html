@@ -28,7 +28,7 @@
 <meta property="og:image" content="https://app.kingdom-life-ministry.com/icons/icon-1024.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=7b5ae57947cc">
+<link rel="stylesheet" href="styles.css?v=fccd3ee9d2ec">
 
 <style id="dev-css">
 #view-devotional .dev-grid{
@@ -174,6 +174,11 @@
           <span class="hub-text"><b>Kingdom Ready</b><i>Free emergency prep checklist and water guide</i></span>
           <span class="hub-go" aria-hidden="true">↗</span>
         </button>
+        <button class="hub-btn" id="hub-apps" data-hub="apps">
+          <span class="hub-icon" aria-hidden="true">📱</span>
+          <span class="hub-text"><b>More from Kingdom Life</b><i>Our other apps</i></span>
+          <span class="hub-go" aria-hidden="true">›</span>
+        </button>
       </div>
 
       <div class="hub-support">
@@ -266,6 +271,11 @@
           <span class="hub-text"><b>Armor of Elohim</b><i>7 days of spiritual warfare prayer</i></span>
           <span class="hub-go" aria-hidden="true">›</span>
         </button>
+        <button class="hub-btn" id="hub-year" data-hub="year" hidden>
+          <span class="hub-icon" aria-hidden="true">🌙</span>
+          <span class="hub-text"><b>Through the Year</b><i>A devotional for every day of the biblical year</i></span>
+          <span class="hub-go" aria-hidden="true">›</span>
+        </button>
       </div>
     </div>
   </section>
@@ -279,6 +289,25 @@
         word, a warfare prayer to pray out loud, and one step to take.</p>
       <p class="hint" id="armor-count"></p>
       <div id="armor-board"></div>
+    </div>
+  </section>
+
+  <!-- ──────────────────────── Through the Year ────────────────────────── -->
+  <section class="view" id="view-year">
+    <div class="wrap">
+      <h2 class="display">Through the Year</h2>
+      <p class="lede">A devotional for every day of the biblical year, from Aviv to Aviv.
+        Pick a plan. On the feast days, the feast is the day's devotional.</p>
+      <div id="year-body"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────── More from Kingdom Life ─────────────────────── -->
+  <section class="view" id="view-apps">
+    <div class="wrap">
+      <h2 class="display">More from Kingdom Life</h2>
+      <p class="lede">Our other apps and tools, built by Kingdom Life Ministry with no ads.</p>
+      <div id="apps-list"></div>
     </div>
   </section>
 
@@ -466,9 +495,13 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="app.js?v=7b5ae57947cc"></script>
-<script src="web.js?v=7b5ae57947cc"></script>
-<script src="web.js?v=7b5ae57947cc"></script>
+<script src="app.js?v=fccd3ee9d2ec"></script>
+<script src="web.js?v=fccd3ee9d2ec"></script>
+<script src="cal/sun.js"></script>
+<script src="cal/astro.js"></script>
+<script src="cal/feasts.js"></script>
+<script src="year.js?v=fccd3ee9d2ec"></script>
+<script src="web.js?v=fccd3ee9d2ec"></script>
 <noscript>
   <p style="padding:24px;font:16px/1.6 system-ui,sans-serif">
     Kingdom Life Study needs JavaScript. Turn it on in your browser settings and

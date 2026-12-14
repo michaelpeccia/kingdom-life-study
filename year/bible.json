@@ -1,0 +1,2615 @@
+{
+ "plan": "bible",
+ "days": 355,
+ "entries": {
+  "1": {
+   "readings": [
+    "Genesis 1",
+    "Genesis 2",
+    "Genesis 3",
+    "Matthew 1"
+   ]
+  },
+  "2": {
+   "readings": [
+    "Genesis 4",
+    "Genesis 5"
+   ]
+  },
+  "3": {
+   "readings": [
+    "Genesis 6",
+    "Genesis 7",
+    "Genesis 8",
+    "Matthew 2"
+   ]
+  },
+  "4": {
+   "readings": [
+    "Genesis 9",
+    "Genesis 10",
+    "Matthew 3"
+   ]
+  },
+  "5": {
+   "readings": [
+    "Genesis 11",
+    "Genesis 12",
+    "Genesis 13",
+    "Matthew 4"
+   ]
+  },
+  "6": {
+   "readings": [
+    "Genesis 14",
+    "Genesis 15",
+    "Genesis 16"
+   ]
+  },
+  "7": {
+   "readings": [
+    "Genesis 17",
+    "Genesis 18",
+    "Matthew 5"
+   ]
+  },
+  "8": {
+   "readings": [
+    "Genesis 19",
+    "Genesis 20",
+    "Genesis 21",
+    "Matthew 6"
+   ]
+  },
+  "9": {
+   "readings": [
+    "Genesis 22",
+    "Genesis 23",
+    "Genesis 24",
+    "Matthew 7"
+   ]
+  },
+  "10": {
+   "readings": [
+    "Genesis 25",
+    "Genesis 26"
+   ]
+  },
+  "11": {
+   "readings": [
+    "Genesis 27",
+    "Genesis 28",
+    "Genesis 29",
+    "Matthew 8"
+   ]
+  },
+  "12": {
+   "readings": [
+    "Genesis 30",
+    "Genesis 31",
+    "Matthew 9"
+   ]
+  },
+  "13": {
+   "readings": [
+    "Genesis 32",
+    "Genesis 33",
+    "Genesis 34",
+    "Matthew 10"
+   ]
+  },
+  "14": {
+   "readings": [
+    "Genesis 35",
+    "Genesis 36",
+    "Genesis 37"
+   ]
+  },
+  "15": {
+   "readings": [
+    "Genesis 38",
+    "Genesis 39",
+    "Matthew 11"
+   ]
+  },
+  "16": {
+   "readings": [
+    "Genesis 40",
+    "Genesis 41",
+    "Genesis 42",
+    "Matthew 12"
+   ]
+  },
+  "17": {
+   "readings": [
+    "Genesis 43",
+    "Genesis 44"
+   ]
+  },
+  "18": {
+   "readings": [
+    "Genesis 45",
+    "Genesis 46",
+    "Genesis 47",
+    "Matthew 13"
+   ]
+  },
+  "19": {
+   "readings": [
+    "Genesis 48",
+    "Genesis 49",
+    "Genesis 50",
+    "Matthew 14"
+   ]
+  },
+  "20": {
+   "readings": [
+    "Exodus 1",
+    "Exodus 2",
+    "Matthew 15"
+   ]
+  },
+  "21": {
+   "readings": [
+    "Exodus 3",
+    "Exodus 4",
+    "Exodus 5"
+   ]
+  },
+  "22": {
+   "readings": [
+    "Exodus 6",
+    "Exodus 7",
+    "Exodus 8",
+    "Matthew 16"
+   ]
+  },
+  "23": {
+   "readings": [
+    "Exodus 9",
+    "Exodus 10",
+    "Matthew 17"
+   ]
+  },
+  "24": {
+   "readings": [
+    "Exodus 11",
+    "Exodus 12",
+    "Exodus 13",
+    "Matthew 18"
+   ]
+  },
+  "25": {
+   "readings": [
+    "Exodus 14",
+    "Exodus 15"
+   ]
+  },
+  "26": {
+   "readings": [
+    "Exodus 16",
+    "Exodus 17",
+    "Exodus 18",
+    "Matthew 19"
+   ]
+  },
+  "27": {
+   "readings": [
+    "Exodus 19",
+    "Exodus 20",
+    "Exodus 21",
+    "Matthew 20"
+   ]
+  },
+  "28": {
+   "readings": [
+    "Exodus 22",
+    "Exodus 23",
+    "Matthew 21"
+   ]
+  },
+  "29": {
+   "readings": [
+    "Exodus 24",
+    "Exodus 25",
+    "Exodus 26"
+   ]
+  },
+  "30": {
+   "readings": [
+    "Exodus 27",
+    "Exodus 28",
+    "Exodus 29",
+    "Matthew 22"
+   ]
+  },
+  "31": {
+   "readings": [
+    "Exodus 30",
+    "Exodus 31",
+    "Matthew 23"
+   ]
+  },
+  "32": {
+   "readings": [
+    "Exodus 32",
+    "Exodus 33",
+    "Exodus 34"
+   ]
+  },
+  "33": {
+   "readings": [
+    "Exodus 35",
+    "Exodus 36",
+    "Matthew 24"
+   ]
+  },
+  "34": {
+   "readings": [
+    "Exodus 37",
+    "Exodus 38",
+    "Exodus 39",
+    "Matthew 25"
+   ]
+  },
+  "35": {
+   "readings": [
+    "Exodus 40",
+    "Leviticus 1",
+    "Leviticus 2",
+    "Matthew 26"
+   ]
+  },
+  "36": {
+   "readings": [
+    "Leviticus 3",
+    "Leviticus 4"
+   ]
+  },
+  "37": {
+   "readings": [
+    "Leviticus 5",
+    "Leviticus 6",
+    "Leviticus 7",
+    "Matthew 27"
+   ]
+  },
+  "38": {
+   "readings": [
+    "Leviticus 8",
+    "Leviticus 9",
+    "Matthew 28"
+   ]
+  },
+  "39": {
+   "readings": [
+    "Leviticus 10",
+    "Leviticus 11",
+    "Leviticus 12",
+    "Mark 1"
+   ]
+  },
+  "40": {
+   "readings": [
+    "Leviticus 13",
+    "Leviticus 14",
+    "Leviticus 15"
+   ]
+  },
+  "41": {
+   "readings": [
+    "Leviticus 16",
+    "Leviticus 17",
+    "Mark 2"
+   ]
+  },
+  "42": {
+   "readings": [
+    "Leviticus 18",
+    "Leviticus 19",
+    "Leviticus 20",
+    "Mark 3"
+   ]
+  },
+  "43": {
+   "readings": [
+    "Leviticus 21",
+    "Leviticus 22",
+    "Leviticus 23"
+   ]
+  },
+  "44": {
+   "readings": [
+    "Leviticus 24",
+    "Leviticus 25",
+    "Mark 4"
+   ]
+  },
+  "45": {
+   "readings": [
+    "Leviticus 26",
+    "Leviticus 27",
+    "Numbers 1",
+    "Mark 5"
+   ]
+  },
+  "46": {
+   "readings": [
+    "Numbers 2",
+    "Numbers 3",
+    "Mark 6"
+   ]
+  },
+  "47": {
+   "readings": [
+    "Numbers 4",
+    "Numbers 5",
+    "Numbers 6"
+   ]
+  },
+  "48": {
+   "readings": [
+    "Numbers 7",
+    "Numbers 8",
+    "Numbers 9",
+    "Mark 7"
+   ]
+  },
+  "49": {
+   "readings": [
+    "Numbers 10",
+    "Numbers 11",
+    "Mark 8"
+   ]
+  },
+  "50": {
+   "readings": [
+    "Numbers 12",
+    "Numbers 13",
+    "Numbers 14",
+    "Mark 9"
+   ]
+  },
+  "51": {
+   "readings": [
+    "Numbers 15",
+    "Numbers 16"
+   ]
+  },
+  "52": {
+   "readings": [
+    "Numbers 17",
+    "Numbers 18",
+    "Numbers 19",
+    "Mark 10"
+   ]
+  },
+  "53": {
+   "readings": [
+    "Numbers 20",
+    "Numbers 21",
+    "Numbers 22",
+    "Mark 11"
+   ]
+  },
+  "54": {
+   "readings": [
+    "Numbers 23",
+    "Numbers 24",
+    "Mark 12"
+   ]
+  },
+  "55": {
+   "readings": [
+    "Numbers 25",
+    "Numbers 26",
+    "Numbers 27"
+   ]
+  },
+  "56": {
+   "readings": [
+    "Numbers 28",
+    "Numbers 29",
+    "Numbers 30",
+    "Mark 13"
+   ]
+  },
+  "57": {
+   "readings": [
+    "Numbers 31",
+    "Numbers 32",
+    "Mark 14"
+   ]
+  },
+  "58": {
+   "readings": [
+    "Numbers 33",
+    "Numbers 34",
+    "Numbers 35"
+   ]
+  },
+  "59": {
+   "readings": [
+    "Numbers 36",
+    "Deuteronomy 1",
+    "Mark 15"
+   ]
+  },
+  "60": {
+   "readings": [
+    "Deuteronomy 2",
+    "Deuteronomy 3",
+    "Deuteronomy 4",
+    "Mark 16"
+   ]
+  },
+  "61": {
+   "readings": [
+    "Deuteronomy 5",
+    "Deuteronomy 6",
+    "Deuteronomy 7",
+    "Luke 1"
+   ]
+  },
+  "62": {
+   "readings": [
+    "Deuteronomy 8",
+    "Deuteronomy 9"
+   ]
+  },
+  "63": {
+   "readings": [
+    "Deuteronomy 10",
+    "Deuteronomy 11",
+    "Deuteronomy 12",
+    "Luke 2"
+   ]
+  },
+  "64": {
+   "readings": [
+    "Deuteronomy 13",
+    "Deuteronomy 14",
+    "Luke 3"
+   ]
+  },
+  "65": {
+   "readings": [
+    "Deuteronomy 15",
+    "Deuteronomy 16",
+    "Deuteronomy 17",
+    "Luke 4"
+   ]
+  },
+  "66": {
+   "readings": [
+    "Deuteronomy 18",
+    "Deuteronomy 19",
+    "Deuteronomy 20"
+   ]
+  },
+  "67": {
+   "readings": [
+    "Deuteronomy 21",
+    "Deuteronomy 22",
+    "Luke 5"
+   ]
+  },
+  "68": {
+   "readings": [
+    "Deuteronomy 23",
+    "Deuteronomy 24",
+    "Deuteronomy 25",
+    "Luke 6"
+   ]
+  },
+  "69": {
+   "readings": [
+    "Deuteronomy 26",
+    "Deuteronomy 27",
+    "Deuteronomy 28",
+    "Luke 7"
+   ]
+  },
+  "70": {
+   "readings": [
+    "Deuteronomy 29",
+    "Deuteronomy 30"
+   ]
+  },
+  "71": {
+   "readings": [
+    "Deuteronomy 31",
+    "Deuteronomy 32",
+    "Deuteronomy 33",
+    "Luke 8"
+   ]
+  },
+  "72": {
+   "readings": [
+    "Deuteronomy 34",
+    "Joshua 1",
+    "Luke 9"
+   ]
+  },
+  "73": {
+   "readings": [
+    "Joshua 2",
+    "Joshua 3",
+    "Joshua 4"
+   ]
+  },
+  "74": {
+   "readings": [
+    "Joshua 5",
+    "Joshua 6",
+    "Joshua 7",
+    "Luke 10"
+   ]
+  },
+  "75": {
+   "readings": [
+    "Joshua 8",
+    "Joshua 9",
+    "Luke 11"
+   ]
+  },
+  "76": {
+   "readings": [
+    "Joshua 10",
+    "Joshua 11",
+    "Joshua 12",
+    "Luke 12"
+   ]
+  },
+  "77": {
+   "readings": [
+    "Joshua 13",
+    "Joshua 14",
+    "Joshua 15"
+   ]
+  },
+  "78": {
+   "readings": [
+    "Joshua 16",
+    "Joshua 17",
+    "Luke 13"
+   ]
+  },
+  "79": {
+   "readings": [
+    "Joshua 18",
+    "Joshua 19",
+    "Joshua 20",
+    "Luke 14"
+   ]
+  },
+  "80": {
+   "readings": [
+    "Joshua 21",
+    "Joshua 22",
+    "Luke 15"
+   ]
+  },
+  "81": {
+   "readings": [
+    "Joshua 23",
+    "Joshua 24",
+    "Judges 1"
+   ]
+  },
+  "82": {
+   "readings": [
+    "Judges 2",
+    "Judges 3",
+    "Judges 4",
+    "Luke 16"
+   ]
+  },
+  "83": {
+   "readings": [
+    "Judges 5",
+    "Judges 6",
+    "Luke 17"
+   ]
+  },
+  "84": {
+   "readings": [
+    "Judges 7",
+    "Judges 8",
+    "Judges 9",
+    "Luke 18"
+   ]
+  },
+  "85": {
+   "readings": [
+    "Judges 10",
+    "Judges 11"
+   ]
+  },
+  "86": {
+   "readings": [
+    "Judges 12",
+    "Judges 13",
+    "Judges 14",
+    "Luke 19"
+   ]
+  },
+  "87": {
+   "readings": [
+    "Judges 15",
+    "Judges 16",
+    "Judges 17",
+    "Luke 20"
+   ]
+  },
+  "88": {
+   "readings": [
+    "Judges 18",
+    "Judges 19"
+   ]
+  },
+  "89": {
+   "readings": [
+    "Judges 20",
+    "Judges 21",
+    "Ruth 1",
+    "Luke 21"
+   ]
+  },
+  "90": {
+   "readings": [
+    "Ruth 2",
+    "Ruth 3",
+    "Ruth 4",
+    "Luke 22"
+   ]
+  },
+  "91": {
+   "readings": [
+    "1 Samuel 1",
+    "1 Samuel 2",
+    "Luke 23"
+   ]
+  },
+  "92": {
+   "readings": [
+    "1 Samuel 3",
+    "1 Samuel 4",
+    "1 Samuel 5"
+   ]
+  },
+  "93": {
+   "readings": [
+    "1 Samuel 6",
+    "1 Samuel 7",
+    "Luke 24"
+   ]
+  },
+  "94": {
+   "readings": [
+    "1 Samuel 8",
+    "1 Samuel 9",
+    "1 Samuel 10",
+    "John 1"
+   ]
+  },
+  "95": {
+   "readings": [
+    "1 Samuel 11",
+    "1 Samuel 12",
+    "1 Samuel 13",
+    "John 2"
+   ]
+  },
+  "96": {
+   "readings": [
+    "1 Samuel 14",
+    "1 Samuel 15"
+   ]
+  },
+  "97": {
+   "readings": [
+    "1 Samuel 16",
+    "1 Samuel 17",
+    "1 Samuel 18",
+    "John 3"
+   ]
+  },
+  "98": {
+   "readings": [
+    "1 Samuel 19",
+    "1 Samuel 20",
+    "John 4"
+   ]
+  },
+  "99": {
+   "readings": [
+    "1 Samuel 21",
+    "1 Samuel 22",
+    "1 Samuel 23",
+    "John 5"
+   ]
+  },
+  "100": {
+   "readings": [
+    "1 Samuel 24",
+    "1 Samuel 25",
+    "1 Samuel 26"
+   ]
+  },
+  "101": {
+   "readings": [
+    "1 Samuel 27",
+    "1 Samuel 28",
+    "John 6"
+   ]
+  },
+  "102": {
+   "readings": [
+    "1 Samuel 29",
+    "1 Samuel 30",
+    "1 Samuel 31",
+    "John 7"
+   ]
+  },
+  "103": {
+   "readings": [
+    "2 Samuel 1",
+    "2 Samuel 2",
+    "2 Samuel 3"
+   ]
+  },
+  "104": {
+   "readings": [
+    "2 Samuel 4",
+    "2 Samuel 5",
+    "John 8"
+   ]
+  },
+  "105": {
+   "readings": [
+    "2 Samuel 6",
+    "2 Samuel 7",
+    "2 Samuel 8",
+    "John 9"
+   ]
+  },
+  "106": {
+   "readings": [
+    "2 Samuel 9",
+    "2 Samuel 10",
+    "John 10"
+   ]
+  },
+  "107": {
+   "readings": [
+    "2 Samuel 11",
+    "2 Samuel 12",
+    "2 Samuel 13"
+   ]
+  },
+  "108": {
+   "readings": [
+    "2 Samuel 14",
+    "2 Samuel 15",
+    "2 Samuel 16",
+    "John 11"
+   ]
+  },
+  "109": {
+   "readings": [
+    "2 Samuel 17",
+    "2 Samuel 18",
+    "John 12"
+   ]
+  },
+  "110": {
+   "readings": [
+    "2 Samuel 19",
+    "2 Samuel 20",
+    "2 Samuel 21",
+    "John 13"
+   ]
+  },
+  "111": {
+   "readings": [
+    "2 Samuel 22",
+    "2 Samuel 23"
+   ]
+  },
+  "112": {
+   "readings": [
+    "2 Samuel 24",
+    "1 Kings 1",
+    "1 Kings 2",
+    "John 14"
+   ]
+  },
+  "113": {
+   "readings": [
+    "1 Kings 3",
+    "1 Kings 4",
+    "1 Kings 5",
+    "John 15"
+   ]
+  },
+  "114": {
+   "readings": [
+    "1 Kings 6",
+    "1 Kings 7"
+   ]
+  },
+  "115": {
+   "readings": [
+    "1 Kings 8",
+    "1 Kings 9",
+    "1 Kings 10",
+    "John 16"
+   ]
+  },
+  "116": {
+   "readings": [
+    "1 Kings 11",
+    "1 Kings 12",
+    "1 Kings 13",
+    "John 17"
+   ]
+  },
+  "117": {
+   "readings": [
+    "1 Kings 14",
+    "1 Kings 15",
+    "John 18"
+   ]
+  },
+  "118": {
+   "readings": [
+    "1 Kings 16",
+    "1 Kings 17",
+    "1 Kings 18"
+   ]
+  },
+  "119": {
+   "readings": [
+    "1 Kings 19",
+    "1 Kings 20",
+    "John 19"
+   ]
+  },
+  "120": {
+   "readings": [
+    "1 Kings 21",
+    "1 Kings 22",
+    "2 Kings 1",
+    "John 20"
+   ]
+  },
+  "121": {
+   "readings": [
+    "2 Kings 2",
+    "2 Kings 3",
+    "2 Kings 4",
+    "John 21"
+   ]
+  },
+  "122": {
+   "readings": [
+    "2 Kings 5",
+    "2 Kings 6"
+   ]
+  },
+  "123": {
+   "readings": [
+    "2 Kings 7",
+    "2 Kings 8",
+    "2 Kings 9",
+    "Acts 1"
+   ]
+  },
+  "124": {
+   "readings": [
+    "2 Kings 10",
+    "2 Kings 11",
+    "Acts 2"
+   ]
+  },
+  "125": {
+   "readings": [
+    "2 Kings 12",
+    "2 Kings 13",
+    "2 Kings 14",
+    "Acts 3"
+   ]
+  },
+  "126": {
+   "readings": [
+    "2 Kings 15",
+    "2 Kings 16",
+    "2 Kings 17"
+   ]
+  },
+  "127": {
+   "readings": [
+    "2 Kings 18",
+    "2 Kings 19",
+    "Acts 4"
+   ]
+  },
+  "128": {
+   "readings": [
+    "2 Kings 20",
+    "2 Kings 21",
+    "2 Kings 22",
+    "Acts 5"
+   ]
+  },
+  "129": {
+   "readings": [
+    "2 Kings 23",
+    "2 Kings 24",
+    "2 Kings 25"
+   ]
+  },
+  "130": {
+   "readings": [
+    "1 Chronicles 1",
+    "1 Chronicles 2",
+    "Acts 6"
+   ]
+  },
+  "131": {
+   "readings": [
+    "1 Chronicles 3",
+    "1 Chronicles 4",
+    "1 Chronicles 5",
+    "Acts 7"
+   ]
+  },
+  "132": {
+   "readings": [
+    "1 Chronicles 6",
+    "1 Chronicles 7",
+    "Acts 8"
+   ]
+  },
+  "133": {
+   "readings": [
+    "1 Chronicles 8",
+    "1 Chronicles 9",
+    "1 Chronicles 10"
+   ]
+  },
+  "134": {
+   "readings": [
+    "1 Chronicles 11",
+    "1 Chronicles 12",
+    "1 Chronicles 13",
+    "Acts 9"
+   ]
+  },
+  "135": {
+   "readings": [
+    "1 Chronicles 14",
+    "1 Chronicles 15",
+    "Acts 10"
+   ]
+  },
+  "136": {
+   "readings": [
+    "1 Chronicles 16",
+    "1 Chronicles 17",
+    "1 Chronicles 18",
+    "Acts 11"
+   ]
+  },
+  "137": {
+   "readings": [
+    "1 Chronicles 19",
+    "1 Chronicles 20",
+    "1 Chronicles 21"
+   ]
+  },
+  "138": {
+   "readings": [
+    "1 Chronicles 22",
+    "1 Chronicles 23",
+    "Acts 12"
+   ]
+  },
+  "139": {
+   "readings": [
+    "1 Chronicles 24",
+    "1 Chronicles 25",
+    "1 Chronicles 26",
+    "Acts 13"
+   ]
+  },
+  "140": {
+   "readings": [
+    "1 Chronicles 27",
+    "1 Chronicles 28",
+    "Acts 14"
+   ]
+  },
+  "141": {
+   "readings": [
+    "1 Chronicles 29",
+    "2 Chronicles 1",
+    "2 Chronicles 2"
+   ]
+  },
+  "142": {
+   "readings": [
+    "2 Chronicles 3",
+    "2 Chronicles 4",
+    "2 Chronicles 5",
+    "Acts 15"
+   ]
+  },
+  "143": {
+   "readings": [
+    "2 Chronicles 6",
+    "2 Chronicles 7",
+    "Acts 16"
+   ]
+  },
+  "144": {
+   "readings": [
+    "2 Chronicles 8",
+    "2 Chronicles 9",
+    "2 Chronicles 10"
+   ]
+  },
+  "145": {
+   "readings": [
+    "2 Chronicles 11",
+    "2 Chronicles 12",
+    "Acts 17"
+   ]
+  },
+  "146": {
+   "readings": [
+    "2 Chronicles 13",
+    "2 Chronicles 14",
+    "2 Chronicles 15",
+    "Acts 18"
+   ]
+  },
+  "147": {
+   "readings": [
+    "2 Chronicles 16",
+    "2 Chronicles 17",
+    "2 Chronicles 18",
+    "Acts 19"
+   ]
+  },
+  "148": {
+   "readings": [
+    "2 Chronicles 19",
+    "2 Chronicles 20"
+   ]
+  },
+  "149": {
+   "readings": [
+    "2 Chronicles 21",
+    "2 Chronicles 22",
+    "2 Chronicles 23",
+    "Acts 20"
+   ]
+  },
+  "150": {
+   "readings": [
+    "2 Chronicles 24",
+    "2 Chronicles 25",
+    "2 Chronicles 26",
+    "Acts 21"
+   ]
+  },
+  "151": {
+   "readings": [
+    "2 Chronicles 27",
+    "2 Chronicles 28",
+    "Acts 22"
+   ]
+  },
+  "152": {
+   "readings": [
+    "2 Chronicles 29",
+    "2 Chronicles 30",
+    "2 Chronicles 31"
+   ]
+  },
+  "153": {
+   "readings": [
+    "2 Chronicles 32",
+    "2 Chronicles 33",
+    "Acts 23"
+   ]
+  },
+  "154": {
+   "readings": [
+    "2 Chronicles 34",
+    "2 Chronicles 35",
+    "2 Chronicles 36",
+    "Acts 24"
+   ]
+  },
+  "155": {
+   "readings": [
+    "Ezra 1",
+    "Ezra 2",
+    "Ezra 3",
+    "Acts 25"
+   ]
+  },
+  "156": {
+   "readings": [
+    "Ezra 4",
+    "Ezra 5"
+   ]
+  },
+  "157": {
+   "readings": [
+    "Ezra 6",
+    "Ezra 7",
+    "Ezra 8",
+    "Acts 26"
+   ]
+  },
+  "158": {
+   "readings": [
+    "Ezra 9",
+    "Ezra 10",
+    "Acts 27"
+   ]
+  },
+  "159": {
+   "readings": [
+    "Nehemiah 1",
+    "Nehemiah 2",
+    "Nehemiah 3"
+   ]
+  },
+  "160": {
+   "readings": [
+    "Nehemiah 4",
+    "Nehemiah 5",
+    "Nehemiah 6",
+    "Acts 28"
+   ]
+  },
+  "161": {
+   "readings": [
+    "Nehemiah 7",
+    "Nehemiah 8",
+    "Romans 1"
+   ]
+  },
+  "162": {
+   "readings": [
+    "Nehemiah 9",
+    "Nehemiah 10",
+    "Nehemiah 11",
+    "Romans 2"
+   ]
+  },
+  "163": {
+   "readings": [
+    "Nehemiah 12",
+    "Nehemiah 13",
+    "Esther 1"
+   ]
+  },
+  "164": {
+   "readings": [
+    "Esther 2",
+    "Esther 3",
+    "Romans 3"
+   ]
+  },
+  "165": {
+   "readings": [
+    "Esther 4",
+    "Esther 5",
+    "Esther 6",
+    "Romans 4"
+   ]
+  },
+  "166": {
+   "readings": [
+    "Esther 7",
+    "Esther 8",
+    "Romans 5"
+   ]
+  },
+  "167": {
+   "readings": [
+    "Esther 9",
+    "Esther 10",
+    "Job 1"
+   ]
+  },
+  "168": {
+   "readings": [
+    "Job 2",
+    "Job 3",
+    "Job 4",
+    "Romans 6"
+   ]
+  },
+  "169": {
+   "readings": [
+    "Job 5",
+    "Job 6",
+    "Romans 7"
+   ]
+  },
+  "170": {
+   "readings": [
+    "Job 7",
+    "Job 8",
+    "Job 9",
+    "Romans 8"
+   ]
+  },
+  "171": {
+   "readings": [
+    "Job 10",
+    "Job 11"
+   ]
+  },
+  "172": {
+   "readings": [
+    "Job 12",
+    "Job 13",
+    "Job 14",
+    "Romans 9"
+   ]
+  },
+  "173": {
+   "readings": [
+    "Job 15",
+    "Job 16",
+    "Job 17",
+    "Romans 10"
+   ]
+  },
+  "174": {
+   "readings": [
+    "Job 18",
+    "Job 19"
+   ]
+  },
+  "175": {
+   "readings": [
+    "Job 20",
+    "Job 21",
+    "Job 22",
+    "Romans 11"
+   ]
+  },
+  "176": {
+   "readings": [
+    "Job 23",
+    "Job 24",
+    "Job 25",
+    "Romans 12"
+   ]
+  },
+  "177": {
+   "readings": [
+    "Job 26",
+    "Job 27",
+    "Romans 13"
+   ]
+  },
+  "178": {
+   "readings": [
+    "Job 28",
+    "Job 29",
+    "Job 30"
+   ]
+  },
+  "179": {
+   "readings": [
+    "Job 31",
+    "Job 32",
+    "Romans 14"
+   ]
+  },
+  "180": {
+   "readings": [
+    "Job 33",
+    "Job 34",
+    "Job 35",
+    "Romans 15"
+   ]
+  },
+  "181": {
+   "readings": [
+    "Job 36",
+    "Job 37",
+    "Job 38",
+    "Romans 16"
+   ]
+  },
+  "182": {
+   "readings": [
+    "Job 39",
+    "Job 40"
+   ]
+  },
+  "183": {
+   "readings": [
+    "Job 41",
+    "Job 42",
+    "Psalm 1",
+    "1 Corinthians 1"
+   ]
+  },
+  "184": {
+   "readings": [
+    "Psalm 2",
+    "Psalm 3",
+    "Psalm 4",
+    "1 Corinthians 2"
+   ]
+  },
+  "185": {
+   "readings": [
+    "Psalm 5",
+    "Psalm 6"
+   ]
+  },
+  "186": {
+   "readings": [
+    "Psalm 7",
+    "Psalm 8",
+    "Psalm 9",
+    "1 Corinthians 3"
+   ]
+  },
+  "187": {
+   "readings": [
+    "Psalm 10",
+    "Psalm 11",
+    "1 Corinthians 4"
+   ]
+  },
+  "188": {
+   "readings": [
+    "Psalm 12",
+    "Psalm 13",
+    "Psalm 14",
+    "1 Corinthians 5"
+   ]
+  },
+  "189": {
+   "readings": [
+    "Psalm 15",
+    "Psalm 16",
+    "Psalm 17"
+   ]
+  },
+  "190": {
+   "readings": [
+    "Psalm 18",
+    "Psalm 19",
+    "1 Corinthians 6"
+   ]
+  },
+  "191": {
+   "readings": [
+    "Psalm 20",
+    "Psalm 21",
+    "Psalm 22",
+    "1 Corinthians 7"
+   ]
+  },
+  "192": {
+   "readings": [
+    "Psalm 23",
+    "Psalm 24",
+    "1 Corinthians 8"
+   ]
+  },
+  "193": {
+   "readings": [
+    "Psalm 25",
+    "Psalm 26",
+    "Psalm 27"
+   ]
+  },
+  "194": {
+   "readings": [
+    "Psalm 28",
+    "Psalm 29",
+    "Psalm 30",
+    "1 Corinthians 9"
+   ]
+  },
+  "195": {
+   "readings": [
+    "Psalm 31",
+    "Psalm 32",
+    "1 Corinthians 10"
+   ]
+  },
+  "196": {
+   "readings": [
+    "Psalm 33",
+    "Psalm 34",
+    "Psalm 35",
+    "1 Corinthians 11"
+   ]
+  },
+  "197": {
+   "readings": [
+    "Psalm 36",
+    "Psalm 37",
+    "Psalm 38"
+   ]
+  },
+  "198": {
+   "readings": [
+    "Psalm 39",
+    "Psalm 40",
+    "1 Corinthians 12"
+   ]
+  },
+  "199": {
+   "readings": [
+    "Psalm 41",
+    "Psalm 42",
+    "Psalm 43",
+    "1 Corinthians 13"
+   ]
+  },
+  "200": {
+   "readings": [
+    "Psalm 44",
+    "Psalm 45"
+   ]
+  },
+  "201": {
+   "readings": [
+    "Psalm 46",
+    "Psalm 47",
+    "Psalm 48",
+    "1 Corinthians 14"
+   ]
+  },
+  "202": {
+   "readings": [
+    "Psalm 49",
+    "Psalm 50",
+    "Psalm 51",
+    "1 Corinthians 15"
+   ]
+  },
+  "203": {
+   "readings": [
+    "Psalm 52",
+    "Psalm 53",
+    "1 Corinthians 16"
+   ]
+  },
+  "204": {
+   "readings": [
+    "Psalm 54",
+    "Psalm 55",
+    "Psalm 56"
+   ]
+  },
+  "205": {
+   "readings": [
+    "Psalm 57",
+    "Psalm 58",
+    "2 Corinthians 1"
+   ]
+  },
+  "206": {
+   "readings": [
+    "Psalm 59",
+    "Psalm 60",
+    "Psalm 61",
+    "2 Corinthians 2"
+   ]
+  },
+  "207": {
+   "readings": [
+    "Psalm 62",
+    "Psalm 63",
+    "Psalm 64",
+    "2 Corinthians 3"
+   ]
+  },
+  "208": {
+   "readings": [
+    "Psalm 65",
+    "Psalm 66"
+   ]
+  },
+  "209": {
+   "readings": [
+    "Psalm 67",
+    "Psalm 68",
+    "Psalm 69",
+    "2 Corinthians 4"
+   ]
+  },
+  "210": {
+   "readings": [
+    "Psalm 70",
+    "Psalm 71",
+    "Psalm 72",
+    "2 Corinthians 5"
+   ]
+  },
+  "211": {
+   "readings": [
+    "Psalm 73",
+    "Psalm 74",
+    "2 Corinthians 6"
+   ]
+  },
+  "212": {
+   "readings": [
+    "Psalm 75",
+    "Psalm 76",
+    "Psalm 77"
+   ]
+  },
+  "213": {
+   "readings": [
+    "Psalm 78",
+    "Psalm 79",
+    "2 Corinthians 7"
+   ]
+  },
+  "214": {
+   "readings": [
+    "Psalm 80",
+    "Psalm 81",
+    "Psalm 82",
+    "2 Corinthians 8"
+   ]
+  },
+  "215": {
+   "readings": [
+    "Psalm 83",
+    "Psalm 84",
+    "Psalm 85"
+   ]
+  },
+  "216": {
+   "readings": [
+    "Psalm 86",
+    "Psalm 87",
+    "2 Corinthians 9"
+   ]
+  },
+  "217": {
+   "readings": [
+    "Psalm 88",
+    "Psalm 89",
+    "Psalm 90",
+    "2 Corinthians 10"
+   ]
+  },
+  "218": {
+   "readings": [
+    "Psalm 91",
+    "Psalm 92",
+    "2 Corinthians 11"
+   ]
+  },
+  "219": {
+   "readings": [
+    "Psalm 93",
+    "Psalm 94",
+    "Psalm 95"
+   ]
+  },
+  "220": {
+   "readings": [
+    "Psalm 96",
+    "Psalm 97",
+    "Psalm 98",
+    "2 Corinthians 12"
+   ]
+  },
+  "221": {
+   "readings": [
+    "Psalm 99",
+    "Psalm 100",
+    "2 Corinthians 13"
+   ]
+  },
+  "222": {
+   "readings": [
+    "Psalm 101",
+    "Psalm 102",
+    "Psalm 103",
+    "Galatians 1"
+   ]
+  },
+  "223": {
+   "readings": [
+    "Psalm 104",
+    "Psalm 105",
+    "Psalm 106"
+   ]
+  },
+  "224": {
+   "readings": [
+    "Psalm 107",
+    "Psalm 108",
+    "Galatians 2"
+   ]
+  },
+  "225": {
+   "readings": [
+    "Psalm 109",
+    "Psalm 110",
+    "Psalm 111",
+    "Galatians 3"
+   ]
+  },
+  "226": {
+   "readings": [
+    "Psalm 112",
+    "Psalm 113",
+    "Galatians 4"
+   ]
+  },
+  "227": {
+   "readings": [
+    "Psalm 114",
+    "Psalm 115",
+    "Psalm 116"
+   ]
+  },
+  "228": {
+   "readings": [
+    "Psalm 117",
+    "Psalm 118",
+    "Psalm 119",
+    "Galatians 5"
+   ]
+  },
+  "229": {
+   "readings": [
+    "Psalm 120",
+    "Psalm 121",
+    "Galatians 6"
+   ]
+  },
+  "230": {
+   "readings": [
+    "Psalm 122",
+    "Psalm 123",
+    "Psalm 124"
+   ]
+  },
+  "231": {
+   "readings": [
+    "Psalm 125",
+    "Psalm 126",
+    "Psalm 127",
+    "Ephesians 1"
+   ]
+  },
+  "232": {
+   "readings": [
+    "Psalm 128",
+    "Psalm 129",
+    "Ephesians 2"
+   ]
+  },
+  "233": {
+   "readings": [
+    "Psalm 130",
+    "Psalm 131",
+    "Psalm 132",
+    "Ephesians 3"
+   ]
+  },
+  "234": {
+   "readings": [
+    "Psalm 133",
+    "Psalm 134"
+   ]
+  },
+  "235": {
+   "readings": [
+    "Psalm 135",
+    "Psalm 136",
+    "Psalm 137",
+    "Ephesians 4"
+   ]
+  },
+  "236": {
+   "readings": [
+    "Psalm 138",
+    "Psalm 139",
+    "Psalm 140",
+    "Ephesians 5"
+   ]
+  },
+  "237": {
+   "readings": [
+    "Psalm 141",
+    "Psalm 142",
+    "Ephesians 6"
+   ]
+  },
+  "238": {
+   "readings": [
+    "Psalm 143",
+    "Psalm 144",
+    "Psalm 145"
+   ]
+  },
+  "239": {
+   "readings": [
+    "Psalm 146",
+    "Psalm 147",
+    "Philippians 1"
+   ]
+  },
+  "240": {
+   "readings": [
+    "Psalm 148",
+    "Psalm 149",
+    "Psalm 150",
+    "Philippians 2"
+   ]
+  },
+  "241": {
+   "readings": [
+    "Proverbs 1",
+    "Proverbs 2",
+    "Proverbs 3",
+    "Philippians 3"
+   ]
+  },
+  "242": {
+   "readings": [
+    "Proverbs 4",
+    "Proverbs 5"
+   ]
+  },
+  "243": {
+   "readings": [
+    "Proverbs 6",
+    "Proverbs 7",
+    "Proverbs 8",
+    "Philippians 4"
+   ]
+  },
+  "244": {
+   "readings": [
+    "Proverbs 9",
+    "Proverbs 10",
+    "Proverbs 11",
+    "Colossians 1"
+   ]
+  },
+  "245": {
+   "readings": [
+    "Proverbs 12",
+    "Proverbs 13"
+   ]
+  },
+  "246": {
+   "readings": [
+    "Proverbs 14",
+    "Proverbs 15",
+    "Proverbs 16",
+    "Colossians 2"
+   ]
+  },
+  "247": {
+   "readings": [
+    "Proverbs 17",
+    "Proverbs 18",
+    "Colossians 3"
+   ]
+  },
+  "248": {
+   "readings": [
+    "Proverbs 19",
+    "Proverbs 20",
+    "Proverbs 21",
+    "Colossians 4"
+   ]
+  },
+  "249": {
+   "readings": [
+    "Proverbs 22",
+    "Proverbs 23",
+    "Proverbs 24"
+   ]
+  },
+  "250": {
+   "readings": [
+    "Proverbs 25",
+    "Proverbs 26",
+    "1 Thessalonians 1"
+   ]
+  },
+  "251": {
+   "readings": [
+    "Proverbs 27",
+    "Proverbs 28",
+    "Proverbs 29",
+    "1 Thessalonians 2"
+   ]
+  },
+  "252": {
+   "readings": [
+    "Proverbs 30",
+    "Proverbs 31",
+    "1 Thessalonians 3"
+   ]
+  },
+  "253": {
+   "readings": [
+    "Ecclesiastes 1",
+    "Ecclesiastes 2",
+    "Ecclesiastes 3"
+   ]
+  },
+  "254": {
+   "readings": [
+    "Ecclesiastes 4",
+    "Ecclesiastes 5",
+    "Ecclesiastes 6",
+    "1 Thessalonians 4"
+   ]
+  },
+  "255": {
+   "readings": [
+    "Ecclesiastes 7",
+    "Ecclesiastes 8",
+    "1 Thessalonians 5"
+   ]
+  },
+  "256": {
+   "readings": [
+    "Ecclesiastes 9",
+    "Ecclesiastes 10",
+    "Ecclesiastes 11"
+   ]
+  },
+  "257": {
+   "readings": [
+    "Ecclesiastes 12",
+    "Song of Solomon 1",
+    "Song of Solomon 2",
+    "2 Thessalonians 1"
+   ]
+  },
+  "258": {
+   "readings": [
+    "Song of Solomon 3",
+    "Song of Solomon 4",
+    "2 Thessalonians 2"
+   ]
+  },
+  "259": {
+   "readings": [
+    "Song of Solomon 5",
+    "Song of Solomon 6",
+    "Song of Solomon 7",
+    "2 Thessalonians 3"
+   ]
+  },
+  "260": {
+   "readings": [
+    "Song of Solomon 8",
+    "Isaiah 1"
+   ]
+  },
+  "261": {
+   "readings": [
+    "Isaiah 2",
+    "Isaiah 3",
+    "Isaiah 4",
+    "1 Timothy 1"
+   ]
+  },
+  "262": {
+   "readings": [
+    "Isaiah 5",
+    "Isaiah 6",
+    "Isaiah 7",
+    "1 Timothy 2"
+   ]
+  },
+  "263": {
+   "readings": [
+    "Isaiah 8",
+    "Isaiah 9",
+    "1 Timothy 3"
+   ]
+  },
+  "264": {
+   "readings": [
+    "Isaiah 10",
+    "Isaiah 11",
+    "Isaiah 12"
+   ]
+  },
+  "265": {
+   "readings": [
+    "Isaiah 13",
+    "Isaiah 14",
+    "1 Timothy 4"
+   ]
+  },
+  "266": {
+   "readings": [
+    "Isaiah 15",
+    "Isaiah 16",
+    "Isaiah 17",
+    "1 Timothy 5"
+   ]
+  },
+  "267": {
+   "readings": [
+    "Isaiah 18",
+    "Isaiah 19",
+    "Isaiah 20",
+    "1 Timothy 6"
+   ]
+  },
+  "268": {
+   "readings": [
+    "Isaiah 21",
+    "Isaiah 22"
+   ]
+  },
+  "269": {
+   "readings": [
+    "Isaiah 23",
+    "Isaiah 24",
+    "Isaiah 25",
+    "2 Timothy 1"
+   ]
+  },
+  "270": {
+   "readings": [
+    "Isaiah 26",
+    "Isaiah 27",
+    "Isaiah 28",
+    "2 Timothy 2"
+   ]
+  },
+  "271": {
+   "readings": [
+    "Isaiah 29",
+    "Isaiah 30"
+   ]
+  },
+  "272": {
+   "readings": [
+    "Isaiah 31",
+    "Isaiah 32",
+    "Isaiah 33",
+    "2 Timothy 3"
+   ]
+  },
+  "273": {
+   "readings": [
+    "Isaiah 34",
+    "Isaiah 35",
+    "2 Timothy 4"
+   ]
+  },
+  "274": {
+   "readings": [
+    "Isaiah 36",
+    "Isaiah 37",
+    "Isaiah 38",
+    "Titus 1"
+   ]
+  },
+  "275": {
+   "readings": [
+    "Isaiah 39",
+    "Isaiah 40",
+    "Isaiah 41"
+   ]
+  },
+  "276": {
+   "readings": [
+    "Isaiah 42",
+    "Isaiah 43",
+    "Titus 2"
+   ]
+  },
+  "277": {
+   "readings": [
+    "Isaiah 44",
+    "Isaiah 45",
+    "Isaiah 46",
+    "Titus 3"
+   ]
+  },
+  "278": {
+   "readings": [
+    "Isaiah 47",
+    "Isaiah 48",
+    "Philemon 1"
+   ]
+  },
+  "279": {
+   "readings": [
+    "Isaiah 49",
+    "Isaiah 50",
+    "Isaiah 51"
+   ]
+  },
+  "280": {
+   "readings": [
+    "Isaiah 52",
+    "Isaiah 53",
+    "Isaiah 54",
+    "Hebrews 1"
+   ]
+  },
+  "281": {
+   "readings": [
+    "Isaiah 55",
+    "Isaiah 56",
+    "Hebrews 2"
+   ]
+  },
+  "282": {
+   "readings": [
+    "Isaiah 57",
+    "Isaiah 58",
+    "Isaiah 59",
+    "Hebrews 3"
+   ]
+  },
+  "283": {
+   "readings": [
+    "Isaiah 60",
+    "Isaiah 61",
+    "Isaiah 62"
+   ]
+  },
+  "284": {
+   "readings": [
+    "Isaiah 63",
+    "Isaiah 64",
+    "Hebrews 4"
+   ]
+  },
+  "285": {
+   "readings": [
+    "Isaiah 65",
+    "Isaiah 66",
+    "Jeremiah 1",
+    "Hebrews 5"
+   ]
+  },
+  "286": {
+   "readings": [
+    "Jeremiah 2",
+    "Jeremiah 3"
+   ]
+  },
+  "287": {
+   "readings": [
+    "Jeremiah 4",
+    "Jeremiah 5",
+    "Jeremiah 6",
+    "Hebrews 6"
+   ]
+  },
+  "288": {
+   "readings": [
+    "Jeremiah 7",
+    "Jeremiah 8",
+    "Jeremiah 9",
+    "Hebrews 7"
+   ]
+  },
+  "289": {
+   "readings": [
+    "Jeremiah 10",
+    "Jeremiah 11",
+    "Hebrews 8"
+   ]
+  },
+  "290": {
+   "readings": [
+    "Jeremiah 12",
+    "Jeremiah 13",
+    "Jeremiah 14"
+   ]
+  },
+  "291": {
+   "readings": [
+    "Jeremiah 15",
+    "Jeremiah 16",
+    "Jeremiah 17",
+    "Hebrews 9"
+   ]
+  },
+  "292": {
+   "readings": [
+    "Jeremiah 18",
+    "Jeremiah 19",
+    "Hebrews 10"
+   ]
+  },
+  "293": {
+   "readings": [
+    "Jeremiah 20",
+    "Jeremiah 21",
+    "Jeremiah 22",
+    "Hebrews 11"
+   ]
+  },
+  "294": {
+   "readings": [
+    "Jeremiah 23",
+    "Jeremiah 24"
+   ]
+  },
+  "295": {
+   "readings": [
+    "Jeremiah 25",
+    "Jeremiah 26",
+    "Jeremiah 27",
+    "Hebrews 12"
+   ]
+  },
+  "296": {
+   "readings": [
+    "Jeremiah 28",
+    "Jeremiah 29",
+    "Jeremiah 30",
+    "Hebrews 13"
+   ]
+  },
+  "297": {
+   "readings": [
+    "Jeremiah 31",
+    "Jeremiah 32",
+    "James 1"
+   ]
+  },
+  "298": {
+   "readings": [
+    "Jeremiah 33",
+    "Jeremiah 34",
+    "Jeremiah 35"
+   ]
+  },
+  "299": {
+   "readings": [
+    "Jeremiah 36",
+    "Jeremiah 37",
+    "James 2"
+   ]
+  },
+  "300": {
+   "readings": [
+    "Jeremiah 38",
+    "Jeremiah 39",
+    "Jeremiah 40",
+    "James 3"
+   ]
+  },
+  "301": {
+   "readings": [
+    "Jeremiah 41",
+    "Jeremiah 42",
+    "Jeremiah 43"
+   ]
+  },
+  "302": {
+   "readings": [
+    "Jeremiah 44",
+    "Jeremiah 45",
+    "James 4"
+   ]
+  },
+  "303": {
+   "readings": [
+    "Jeremiah 46",
+    "Jeremiah 47",
+    "Jeremiah 48",
+    "James 5"
+   ]
+  },
+  "304": {
+   "readings": [
+    "Jeremiah 49",
+    "Jeremiah 50",
+    "Jeremiah 51",
+    "1 Peter 1"
+   ]
+  },
+  "305": {
+   "readings": [
+    "Jeremiah 52",
+    "Lamentations 1"
+   ]
+  },
+  "306": {
+   "readings": [
+    "Lamentations 2",
+    "Lamentations 3",
+    "Lamentations 4",
+    "1 Peter 2"
+   ]
+  },
+  "307": {
+   "readings": [
+    "Lamentations 5",
+    "Ezekiel 1",
+    "1 Peter 3"
+   ]
+  },
+  "308": {
+   "readings": [
+    "Ezekiel 2",
+    "Ezekiel 3",
+    "Ezekiel 4",
+    "1 Peter 4"
+   ]
+  },
+  "309": {
+   "readings": [
+    "Ezekiel 5",
+    "Ezekiel 6",
+    "Ezekiel 7"
+   ]
+  },
+  "310": {
+   "readings": [
+    "Ezekiel 8",
+    "Ezekiel 9",
+    "1 Peter 5"
+   ]
+  },
+  "311": {
+   "readings": [
+    "Ezekiel 10",
+    "Ezekiel 11",
+    "Ezekiel 12",
+    "2 Peter 1"
+   ]
+  },
+  "312": {
+   "readings": [
+    "Ezekiel 13",
+    "Ezekiel 14",
+    "2 Peter 2"
+   ]
+  },
+  "313": {
+   "readings": [
+    "Ezekiel 15",
+    "Ezekiel 16",
+    "Ezekiel 17"
+   ]
+  },
+  "314": {
+   "readings": [
+    "Ezekiel 18",
+    "Ezekiel 19",
+    "Ezekiel 20",
+    "2 Peter 3"
+   ]
+  },
+  "315": {
+   "readings": [
+    "Ezekiel 21",
+    "Ezekiel 22",
+    "1 John 1"
+   ]
+  },
+  "316": {
+   "readings": [
+    "Ezekiel 23",
+    "Ezekiel 24",
+    "Ezekiel 25"
+   ]
+  },
+  "317": {
+   "readings": [
+    "Ezekiel 26",
+    "Ezekiel 27",
+    "Ezekiel 28",
+    "1 John 2"
+   ]
+  },
+  "318": {
+   "readings": [
+    "Ezekiel 29",
+    "Ezekiel 30",
+    "1 John 3"
+   ]
+  },
+  "319": {
+   "readings": [
+    "Ezekiel 31",
+    "Ezekiel 32",
+    "Ezekiel 33",
+    "1 John 4"
+   ]
+  },
+  "320": {
+   "readings": [
+    "Ezekiel 34",
+    "Ezekiel 35"
+   ]
+  },
+  "321": {
+   "readings": [
+    "Ezekiel 36",
+    "Ezekiel 37",
+    "Ezekiel 38",
+    "1 John 5"
+   ]
+  },
+  "322": {
+   "readings": [
+    "Ezekiel 39",
+    "Ezekiel 40",
+    "Ezekiel 41",
+    "2 John 1"
+   ]
+  },
+  "323": {
+   "readings": [
+    "Ezekiel 42",
+    "Ezekiel 43",
+    "3 John 1"
+   ]
+  },
+  "324": {
+   "readings": [
+    "Ezekiel 44",
+    "Ezekiel 45",
+    "Ezekiel 46"
+   ]
+  },
+  "325": {
+   "readings": [
+    "Ezekiel 47",
+    "Ezekiel 48",
+    "Jude 1"
+   ]
+  },
+  "326": {
+   "readings": [
+    "Daniel 1",
+    "Daniel 2",
+    "Daniel 3",
+    "Revelation 1"
+   ]
+  },
+  "327": {
+   "readings": [
+    "Daniel 4",
+    "Daniel 5",
+    "Daniel 6"
+   ]
+  },
+  "328": {
+   "readings": [
+    "Daniel 7",
+    "Daniel 8",
+    "Revelation 2"
+   ]
+  },
+  "329": {
+   "readings": [
+    "Daniel 9",
+    "Daniel 10",
+    "Daniel 11",
+    "Revelation 3"
+   ]
+  },
+  "330": {
+   "readings": [
+    "Daniel 12",
+    "Hosea 1",
+    "Hosea 2",
+    "Revelation 4"
+   ]
+  },
+  "331": {
+   "readings": [
+    "Hosea 3",
+    "Hosea 4"
+   ]
+  },
+  "332": {
+   "readings": [
+    "Hosea 5",
+    "Hosea 6",
+    "Hosea 7",
+    "Revelation 5"
+   ]
+  },
+  "333": {
+   "readings": [
+    "Hosea 8",
+    "Hosea 9",
+    "Revelation 6"
+   ]
+  },
+  "334": {
+   "readings": [
+    "Hosea 10",
+    "Hosea 11",
+    "Hosea 12",
+    "Revelation 7"
+   ]
+  },
+  "335": {
+   "readings": [
+    "Hosea 13",
+    "Hosea 14",
+    "Joel 1"
+   ]
+  },
+  "336": {
+   "readings": [
+    "Joel 2",
+    "Joel 3",
+    "Revelation 8"
+   ]
+  },
+  "337": {
+   "readings": [
+    "Amos 1",
+    "Amos 2",
+    "Amos 3",
+    "Revelation 9"
+   ]
+  },
+  "338": {
+   "readings": [
+    "Amos 4",
+    "Amos 5",
+    "Amos 6",
+    "Revelation 10"
+   ]
+  },
+  "339": {
+   "readings": [
+    "Amos 7",
+    "Amos 8"
+   ]
+  },
+  "340": {
+   "readings": [
+    "Amos 9",
+    "Obadiah 1",
+    "Jonah 1",
+    "Revelation 11"
+   ]
+  },
+  "341": {
+   "readings": [
+    "Jonah 2",
+    "Jonah 3",
+    "Revelation 12"
+   ]
+  },
+  "342": {
+   "readings": [
+    "Jonah 4",
+    "Micah 1",
+    "Micah 2"
+   ]
+  },
+  "343": {
+   "readings": [
+    "Micah 3",
+    "Micah 4",
+    "Micah 5",
+    "Revelation 13"
+   ]
+  },
+  "344": {
+   "readings": [
+    "Micah 6",
+    "Micah 7",
+    "Revelation 14"
+   ]
+  },
+  "345": {
+   "readings": [
+    "Nahum 1",
+    "Nahum 2",
+    "Nahum 3",
+    "Revelation 15"
+   ]
+  },
+  "346": {
+   "readings": [
+    "Habakkuk 1",
+    "Habakkuk 2"
+   ]
+  },
+  "347": {
+   "readings": [
+    "Habakkuk 3",
+    "Zephaniah 1",
+    "Zephaniah 2",
+    "Revelation 16"
+   ]
+  },
+  "348": {
+   "readings": [
+    "Zephaniah 3",
+    "Haggai 1",
+    "Haggai 2",
+    "Revelation 17"
+   ]
+  },
+  "349": {
+   "readings": [
+    "Zechariah 1",
+    "Zechariah 2",
+    "Revelation 18"
+   ]
+  },
+  "350": {
+   "readings": [
+    "Zechariah 3",
+    "Zechariah 4",
+    "Zechariah 5"
+   ]
+  },
+  "351": {
+   "readings": [
+    "Zechariah 6",
+    "Zechariah 7",
+    "Zechariah 8",
+    "Revelation 19"
+   ]
+  },
+  "352": {
+   "readings": [
+    "Zechariah 9",
+    "Zechariah 10",
+    "Revelation 20"
+   ]
+  },
+  "353": {
+   "readings": [
+    "Zechariah 11",
+    "Zechariah 12",
+    "Zechariah 13",
+    "Revelation 21"
+   ]
+  },
+  "354": {
+   "readings": [
+    "Zechariah 14",
+    "Malachi 1"
+   ]
+  },
+  "355": {
+   "readings": [
+    "Malachi 2",
+    "Malachi 3",
+    "Malachi 4",
+    "Revelation 22"
+   ]
+  }
+ }
+}

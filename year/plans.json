@@ -1,0 +1,78 @@
+{
+ "live": false,
+ "title": "Through the Year",
+ "sub": "A devotional for every day of the biblical year",
+ "plans": [
+  {
+   "id": "proverbs",
+   "title": "Proverb + Psalm",
+   "sub": "The Proverbs chapter for the day of the month, with a Psalm that meets it",
+   "file": "year/proverbs.json"
+  },
+  {
+   "id": "bible",
+   "title": "Bible in a Year",
+   "sub": "All of Scripture in one year, Old and New Testament side by side",
+   "file": "year/bible.json"
+  },
+  {
+   "id": "themed",
+   "title": "Themed Months",
+   "sub": "One theme for each month of the biblical year",
+   "file": "year/themed.json"
+  }
+ ],
+ "themes": {
+  "1": "Redemption: Passover and coming out of Egypt",
+  "2": "Walking in Covenant",
+  "3": "The Word and the Spirit (Shavuot)",
+  "4": "YHWH's Design for Marriage",
+  "5": "Family and Children",
+  "6": "Return and Repent",
+  "7": "The Appointed Times and the Coming King",
+  "8": "Forgiveness",
+  "9": "Light in the Darkness",
+  "10": "Deliverance and Spiritual Warfare",
+  "11": "Grafted In: Who You Are in Messiah",
+  "12": "For Such a Time as This (Esther)",
+  "13": "Rest and Review"
+ },
+ "feasts": {
+  "passover": {
+   "name": "Passover",
+   "ref": "Leviticus 23:5"
+  },
+  "unleavened-first": {
+   "name": "Unleavened Bread, First Day",
+   "ref": "Leviticus 23:6-7"
+  },
+  "unleavened-last": {
+   "name": "Unleavened Bread, Last Day",
+   "ref": "Leviticus 23:8"
+  },
+  "firstfruits": {
+   "name": "Firstfruits",
+   "ref": "Leviticus 23:10-11"
+  },
+  "shavuot": {
+   "name": "Shavuot (Weeks)",
+   "ref": "Leviticus 23:15-21"
+  },
+  "trumpets": {
+   "name": "Yom Teruah (Trumpets)",
+   "ref": "Leviticus 23:24-25"
+  },
+  "atonement": {
+   "name": "Yom Kippur (Atonement)",
+   "ref": "Leviticus 23:27-32"
+  },
+  "tabernacles-first": {
+   "name": "Sukkot (Tabernacles), First Day",
+   "ref": "Leviticus 23:34-35"
+  },
+  "eighth-day": {
+   "name": "The Eighth Day",
+   "ref": "Leviticus 23:36"
+  }
+ }
+}

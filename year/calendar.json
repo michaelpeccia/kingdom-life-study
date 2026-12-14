@@ -1,0 +1,15 @@
+{
+ "about": "How the app finds the biblical date. It matches the Sabbath & Feast Days app set to: sighted moon (first crescent), crescent sighted from the place below (Tulsa), astronomical spring equinox, spring equinox rule. Dates the app predicts can be off by a day. When a month is actually sighted on a different day, add it under months as \"YEAR-MONTH\": \"DATE OF DAY 1\". YEAR is the year the biblical year began in. Example: \"2027-1\": \"2027-03-10\" means Month 1 of the year that starts in spring 2027 begins on March 10, 2027.",
+ "settings": {
+  "method": "sighted",
+  "equinoxBy": "astro",
+  "yearStart": "equinox",
+  "sight": "local"
+ },
+ "months": {},
+ "place": {
+  "name": "Tulsa, Oklahoma",
+  "lat": 36.154,
+  "lon": -95.993
+ }
+}

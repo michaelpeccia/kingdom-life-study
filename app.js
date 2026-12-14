@@ -362,7 +362,7 @@ function applyPrefs(){
 }
 
 /* ── navigation ───────────────────────────────────────────────────────── */
-const VIEWS = ['library','books','topics','prayers','testimonies','printables','devotionals','devotional','armor','connect','book','front','read','search','marks','lex','topic','guides','guide','bible','bibleread'];
+const VIEWS = ['library','books','topics','prayers','testimonies','printables','devotionals','devotional','armor','year','apps','connect','book','front','read','search','marks','lex','topic','guides','guide','bible','bibleread'];
 function go(view, opts={}){
   if (State.view !== view && !opts.replace) State.history.push(State.view);
   State.view = view;
@@ -393,6 +393,8 @@ function setTitle(view){
                devotional:'Daily Devotional',
                devotionals:'Devotionals',
                armor:'Armor of Elohim',
+               year:'Through the Year',
+               apps:'More from Kingdom Life',
                connect:'Connect with us', search:'Search', marks:'Marks', lex:'Concordance',
                bible:'Read the Bible'};
   if (view==='bibleread'){ t.textContent=`${Bible.book} ${Bible.chapter}`; s.textContent=SCRIPTURE.title; return; }
@@ -2327,7 +2329,7 @@ async function openTopic(id, opts={}){
 
   const box = $('#topic-body');
   box.innerHTML = '';
-  box.append(el('p','kicker', t.day ? (t.series === 'armor' ? 'Armor of Elohim' : 'Daily Devotional') : 'Topic Study'));
+  box.append(el('p','kicker', t.day ? (t.series === 'armor' ? 'Armor of Elohim' : t.series === 'year' ? 'Through the Year' : 'Daily Devotional') : 'Topic Study'));
   box.append(el('h2','chapter', t.title));
   if (t.subtitle) box.append(el('p','topic-standfirst', t.subtitle));
   box.append(t.day ? devotionalTools(t) : topicTools(t));
@@ -3438,7 +3440,7 @@ function bindUI(){
   $('#btn-connect').onclick = connectSheet;
   $('#btn-ask').onclick = askSheet;
   $('#btn-support').onclick = supportSheet;
-  $$('.hub-btn').forEach(b => b.onclick = () => { if (b.dataset.url) return openLink(b.dataset.url); if (b.dataset.hub === 'printables') renderPrintables(); if (b.dataset.hub === 'devotional') renderDevotional(); if (b.dataset.hub === 'armor') renderArmor(); go(b.dataset.hub); });
+  $$('.hub-btn').forEach(b => b.onclick = () => { if (b.dataset.url) return openLink(b.dataset.url); if (b.dataset.hub === 'printables') renderPrintables(); if (b.dataset.hub === 'devotional') renderDevotional(); if (b.dataset.hub === 'armor') renderArmor(); if (b.dataset.hub === 'year' && window.renderYear) renderYear(); if (b.dataset.hub === 'apps' && window.renderApps) renderApps(); go(b.dataset.hub); });
   $$('#connect-scope button').forEach(b =>
     b.onclick = () => showConnectPanel(b.dataset.panel));
   $('#btn-settings').onclick = settingsSheet;
@@ -3683,7 +3685,7 @@ function devotionalTools(t){
   const bar = devEl('div','topic-tools');
   const share = devEl('button','go solid', 'Share this day');
   share.onclick = async () => {
-    const data = {title: (t.series === 'armor' ? 'Armor of Elohim, ' : 'Kingdom Life Daily Devotional, ') + t.title,
+    const data = {title: (t.series === 'armor' ? 'Armor of Elohim, ' : t.series === 'year' ? 'Through the Year, ' : 'Kingdom Life Daily Devotional, ') + t.title,
                   text: t.shareText};
     try {
       const r = await fetch(t.card);
@@ -3736,10 +3738,11 @@ function devotionalFooter(t){
   wrap.append(row);
 
   const backRow = devEl('div','topic-tools');
-  const isArmor = t.series === 'armor';
-  const back = devEl('button','go', isArmor ? 'Back to the 7 days' : 'Back to the 31 days');
+  const isArmor = t.series === 'armor', isYear = t.series === 'year';
+  const back = devEl('button','go', isArmor ? 'Back to the 7 days' : isYear ? 'Back to Through the Year' : 'Back to the 31 days');
   back.onclick = () => {
     if (isArmor){ renderArmor(); go('armor'); }
+    else if (isYear){ renderYear(); go('year'); }
     else { renderDevotional(); go('devotional'); }
   };
   backRow.append(back);
@@ -3819,5 +3822,9 @@ async function renderArmor(){
       renderArmor));
 }
 
+
+/* What year.js (Through the Year and More from Kingdom Life) uses from here.
+   Everything above lives inside this one closure, so it is handed over by name. */
+window.KLS = { State, go, openTopic, devRec, openLink, toast };
 
 })();

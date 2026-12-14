@@ -1,0 +1,21 @@
+{
+ "apps": [
+  {
+   "id": "sabbath-feast",
+   "name": "Sabbath & Feast Days",
+   "sub": "Sabbath times and the feast calendar, your way",
+   "icon": "📅",
+   "status": "testing",
+   "tester": "https://play.google.com/apps/testing/com.kingdomlifeministry.sabbathfeast",
+   "play": "https://play.google.com/store/apps/details?id=com.kingdomlifeministry.sabbathfeast"
+  },
+  {
+   "id": "kingdom-ready",
+   "name": "Kingdom Ready",
+   "sub": "Free emergency prep checklist and water guide",
+   "icon": "🛡️",
+   "status": "web",
+   "web": "https://ready.kingdom-life-ministry.com/"
+  }
+ ]
+}

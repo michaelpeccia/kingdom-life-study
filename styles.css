@@ -638,3 +638,21 @@ body.scrolling .chapnav{opacity:.28}
 .voice-opt span{font:13px/1.4 system-ui,sans-serif;color:var(--muted)}
 .voice-opt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .voice-opt.on b::after{content:"  ✓";color:var(--gold)}
+
+/* ── Through the Year ─────────────────────────────────────────────── */
+.year-today{background:var(--band);border-radius:14px;padding:16px 18px;margin:8px 0 6px}
+.year-today .year-date{margin:2px 0 4px;font-size:24px;color:var(--navy)}
+.year-today .year-feast{margin:0 0 4px;font-weight:600;color:var(--navy)}
+.year-today .go{margin-top:10px}
+.year-plans{display:grid;gap:8px}
+.year-plan{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.year-plan b{display:block;font-size:17px}
+.year-plan i{display:block;font-style:normal;opacity:.75;font-size:14px;margin-top:2px}
+.year-plan.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+#view-year .dev-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}
+#view-year .dev-sq{aspect-ratio:1;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit;font-weight:600;opacity:.85}
+#view-year .dev-sq.done{background:var(--navy);color:#fff;opacity:1}
+#view-year .dev-sq.today{box-shadow:0 0 0 3px var(--navy)}
+#view-year .dev-sq.feast{border-style:dashed;border-width:2px}
+.year-time{font:inherit;padding:8px 10px;border-radius:10px;margin-left:8px}
+.year-about{margin-top:18px}
