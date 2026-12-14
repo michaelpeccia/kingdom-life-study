@@ -3687,21 +3687,53 @@ function devotionalTools(t){
   share.onclick = async () => {
     const data = {title: (t.series === 'armor' ? 'Armor of Elohim, ' : t.series === 'year' ? 'Through the Year, ' : 'Kingdom Life Daily Devotional, ') + t.title,
                   text: t.shareText};
+    const name = (t.series || 'day') + '-' + String(t.day).padStart(2,'0') + '.png';
+    let blob = null;
     try {
       // Through the Year draws its card on the phone; the other devotionals ship a PNG.
-      const r = t.series === 'year' && window.KLYearCard ? null : await fetch(t.card);
-      const blob = r ? (r.ok ? await r.blob() : null) : await window.KLYearCard(t);
+      if (t.series === 'year' && window.KLYearCard) blob = await window.KLYearCard(t);
+      else { const r = await fetch(t.card); if (r.ok) blob = await r.blob(); }
+    } catch(e){}
+
+    // In the Android app the WebView has no share sheet, so the card is saved to
+    // the app's cache and handed to Android's own share sheet (Facebook,
+    // Messages, WhatsApp...). Closing the sheet is not an error.
+    const P = window.Capacitor && window.Capacitor.Plugins;
+    if (P && P.Share){
+      try {
+        let files;
+        if (blob && P.Filesystem){
+          const b64 = await new Promise((res, rej) => { const fr = new FileReader();
+            fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+          const w = await P.Filesystem.writeFile({path: name, data: b64, directory: 'CACHE'});
+          files = [w.uri];
+        }
+        await P.Share.share({title: data.title, text: data.text, files, dialogTitle: 'Share this day'});
+        return;
+      } catch(e){
+        if (/cancel/i.test(String(e && (e.message || e)))) return;
+      }
+    }
+
+    // Browsers (Chrome on Android, Safari on iPhone) share the picture directly.
+    try {
       if (blob && navigator.canShare){
-        const file = new File([blob], (t.series || 'day') + String(t.day).padStart(2,'0') + '.png',
-                              {type:'image/png'});
+        const file = new File([blob], name, {type:'image/png'});
         if (navigator.canShare({files:[file]})) data.files = [file];
       }
     } catch(e){}
-    try { await navigator.share(data); }
-    catch(e){
-      try { await navigator.clipboard.writeText(t.shareText); devToast('Copied'); }
-      catch(e2){ devToast('Sharing is not available here'); }
+    try { await navigator.share(data); return; }
+    catch(e){ if (e && e.name === 'AbortError') return; }
+
+    // Nothing to share with: save the picture and copy the words.
+    if (blob){
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
+    try { await navigator.clipboard.writeText(t.shareText); devToast(blob ? 'Card saved and words copied' : 'Copied'); }
+    catch(e2){ devToast(blob ? 'Card saved' : 'Sharing is not available here'); }
   };
   bar.append(share);
   return bar;
