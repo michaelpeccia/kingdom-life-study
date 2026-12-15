@@ -1,15 +1,15 @@
 {
- "about": "Featured product of the week on the Library page. The newest item whose \"from\" date has arrived is shown, so you can line up future weeks ahead of time. Put each photo in this folder and use its file name for \"image\". Set \"show\" to false to hide the banner.",
- "show": false,
- "label": "Featured from Kingdom Life Gear",
- "items": [
-  {
-   "from": "2026-12-15",
-   "title": "PRODUCT NAME HERE",
-   "price": "$00.00",
-   "blurb": "One short line about it",
-   "image": "product-1.jpg",
-   "url": "https://kingdomlifegear.etsy.com"
-  }
- ]
+  "about": "Library page featured product of the week. The banner shows the newest item whose from date has arrived. Photos go in this featured folder and each item's image is its file name. Set show to false to hide the banner.",
+  "show": true,
+  "label": "Featured from Kingdom Life Gear",
+  "items": [
+    {
+      "from": "2026-12-15",
+      "title": "Proverbs 31 Hardcover Journal",
+      "price": "$14.58",
+      "blurb": "Floral Proverbs 31:30 cover, 150 lined pages",
+      "image": "proverbs31-journal.jpg",
+      "url": "https://www.etsy.com/listing/4547482641/hardcover-journal-proverbs-31"
+    }
+  ]
 }
