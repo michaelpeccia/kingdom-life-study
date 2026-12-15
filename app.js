@@ -22,6 +22,32 @@ const debounce = (fn, ms) => { let t; return (...a)=>{clearTimeout(t); t=setTime
    not work here: BibleGateway and most publishers send X-Frame-Options or a
    frame-ancestors policy that forbids being embedded, so the frame would come
    back blank. The browser sheet is also what both stores expect. */
+/* ── Featured product of the week (Kingdom Life Gear) ──────────────────────
+   Reads featured/featured.json from the website. Each item has a "from" date;
+   the newest item whose date has arrived is shown, so several weeks can be
+   queued ahead of time. "show": false hides the banner. Offline, it stays hidden. */
+async function loadFeatured(){
+  const box = $('#featured-product'); if (!box) return;
+  let data;
+  try {
+    const r = await fetch('featured/featured.json?v=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) return; data = await r.json();
+  } catch(e){ return; }
+  if (!data || data.show === false) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const items = (data.items || []).filter(i => i.title && i.url && (!i.from || i.from <= today))
+                                  .sort((a, b) => (a.from || '').localeCompare(b.from || ''));
+  const it = items[items.length - 1]; if (!it) return;
+  if (data.label) $('.featured-kicker', box).textContent = data.label;
+  $('.featured-text b', box).textContent = it.title;
+  $('.featured-text i', box).textContent = [it.price, it.blurb].filter(Boolean).join(' · ');
+  const img = $('.featured-img', box);
+  if (it.image){ img.src = 'featured/' + it.image; img.alt = it.title; } else img.remove();
+  box.href = it.url;
+  box.onclick = e => { e.preventDefault(); openLink(it.url); };
+  box.hidden = false;
+}
+
 async function openLink(url){
   const P = window.Capacitor && window.Capacitor.Plugins;
   if (P && P.Browser){
@@ -3921,6 +3947,7 @@ function bindUI(){
   $('#btn-connect').onclick = connectSheet;
   $('#btn-ask').onclick = askSheet;
   $('#btn-support').onclick = supportSheet;
+  loadFeatured();
   $$('.hub-btn').forEach(b => b.onclick = () => { if (b.dataset.url) return openLink(b.dataset.url); if (b.dataset.hub === 'printables') renderPrintables(); if (b.dataset.hub === 'devotional') renderDevotional(); if (b.dataset.hub === 'armor') renderArmor(); if (b.dataset.hub === 'year' && window.renderYear) renderYear(); if (b.dataset.hub === 'apps' && window.renderApps) renderApps(); go(b.dataset.hub); });
   $$('#connect-scope button').forEach(b =>
     b.onclick = () => showConnectPanel(b.dataset.panel));

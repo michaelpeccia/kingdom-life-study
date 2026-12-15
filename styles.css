@@ -722,3 +722,15 @@ body.scrolling .chapnav{opacity:.28}
 
 /* More from Kingdom Life: apps not out yet */
 .hub-btn.app-soon{opacity:.8}
+
+/* Featured product of the week */
+.featured{display:block;margin-top:18px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;
+  background:var(--card, rgba(127,127,127,.06));color:inherit;text-decoration:none}
+.featured[hidden]{display:none}
+.featured-kicker{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold, #C9A54C);margin-bottom:8px}
+.featured-row{display:flex;gap:12px;align-items:center}
+.featured-img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:#0001}
+.featured-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.featured-text b{font-size:1rem;line-height:1.25}
+.featured-text i{font-style:normal;color:var(--muted);font-size:.88rem}
+.featured-cta{font-size:.85rem;color:var(--gold, #C9A54C);margin-top:2px}

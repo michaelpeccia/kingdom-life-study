@@ -1,0 +1,15 @@
+{
+ "about": "Featured product of the week on the Library page. The newest item whose \"from\" date has arrived is shown, so you can line up future weeks ahead of time. Put each photo in this folder and use its file name for \"image\". Set \"show\" to false to hide the banner.",
+ "show": false,
+ "label": "Featured from Kingdom Life Gear",
+ "items": [
+  {
+   "from": "2026-12-15",
+   "title": "PRODUCT NAME HERE",
+   "price": "$00.00",
+   "blurb": "One short line about it",
+   "image": "product-1.jpg",
+   "url": "https://kingdomlifegear.etsy.com"
+  }
+ ]
+}
