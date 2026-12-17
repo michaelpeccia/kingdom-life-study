@@ -560,7 +560,7 @@ const TOPIC_SECTIONS = [
   ['Feasts of Remembrance',        ['why-was-yahshua-at-hanukkah']],
   ['Set Apart Living',             ['why-we-dont-eat-pig', 'tithe', 'walk-by-the-spirit']],
   ['Prophecy and Revelation',             ['we-do-not-go-up', 'heaven-comes-to-earth', 'the-resurrection-our-glorified-bodies', 'two-witnesses-and-the-144000', 'the-second-exodus']],
-  ['Unholy Days',             ['halloween', 'christmas']],
+  ['Unholy Days',             ['halloween', 'christmas', 'new-years-day']],
   ['Spiritual Warfare',            ['armor-of-elohim', 'chaos-monsters-in-scripture', 'the-jezebel-spirit']],
 ];
 
