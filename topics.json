@@ -8241,7 +8241,7 @@
    "note": "A Midrash Study on Pesach, Leviticus 23:5 Scripture quoted from the World English Bible, divine name rendered YHWH, Elohim, and Adonai, with Yahshua and Messiah restored. Torah is referred to throughout as the instructions of YHWH.",
    "pdf": "handouts/Passover-Handout.pdf",
    "pdfUrl": "https://app.kingdom-life-ministry.com/handouts/Passover-Handout.pdf",
-   "pdfBytes": 147370,
+   "pdfBytes": 147999,
    "sections": [
     {
      "kicker": "",
@@ -8610,8 +8610,8 @@
      "blocks": [
       {
        "t": "c",
-       "v": "Watch for the first month. Mark the fourteenth day of Abib. At Kingdom Life we count the month from the sighted",
-       "k": "3261cddc"
+       "v": "Watch for the first month. Mark the fourteenth day of Abib. We begin the year with the new moon when Israel's",
+       "k": "fa033255"
       }
      ],
      "collapsed": true
@@ -8622,8 +8622,8 @@
      "blocks": [
       {
        "t": "c",
-       "v": "new moon; that is our conviction, since Torah does not spell out how the month is to be seen.",
-       "k": "100108f4"
+       "v": "barley is in the ear, and we count from the sighted moon. That is our conviction, since Torah does not spell it out.",
+       "k": "459a4659"
       },
       {
        "t": "c",
@@ -8760,7 +8760,7 @@
     }
    ],
    "refIndex": [],
-   "words": 3408,
+   "words": 3412,
    "minutes": 17
   },
   {
@@ -35345,5 +35345,5 @@
   }
  ],
  "version": 1,
- "sha256": "48bd9828178bcfd0"
+ "sha256": "d7f458f1018c610f"
 }
