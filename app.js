@@ -493,14 +493,34 @@ const LXX = {
   title:   'Septuagint (LXX2012)',
   url:     'https://raw.githubusercontent.com/michaelpeccia/kingdom-life-packs/main/scripture-lxx.json',
   note:    'The Greek text says Kyrios (Lord). Kingdom Life Ministry has restored YHWH where the ' +
-           'Hebrew has the name; the Greek itself does not contain it.',
+           'Hebrew has the name; the Greek itself does not contain it. Joshua is shown where the ' +
+           'Greek spells that name Iesous.',
+  version: 2,          // raise this with "version" in scripture-lxx.json to refresh copies already on devices
 };
-let lxxCache = null;
+let lxxCache = null, lxxRefreshed = false;
 async function loadLxx(){
   if (lxxCache) return lxxCache;
   const v = await DB.get(LXX.id);
-  if (v && v.books) lxxCache = v;
+  if (v && v.books){
+    lxxCache = v;
+    if ((v.version || 1) < LXX.version) refreshLxx();   // in the background; the stored copy shows meanwhile
+  }
   return lxxCache;
+}
+/* Swap an older stored copy for the corrected one. Marks are kept by verse, so they stay put. */
+async function refreshLxx(){
+  if (lxxRefreshed || navigator.onLine === false) return;
+  lxxRefreshed = true;                                  // one try per visit
+  try {
+    const r = await fetch(LXX.url, {cache:'no-store'});
+    if (!r.ok) return;
+    const data = await r.json();
+    if (!data || !data.books || !data.books.Genesis || (data.version || 1) <= ((lxxCache && lxxCache.version) || 1)) return;
+    await DB.put(LXX.id, data);
+    lxxCache = data;
+    State.versions[LXX.id] = data.version;
+    if (State.view === 'bibleread' && Bible.lxx) openBibleChapter(Bible.book, Bible.chapter, {keepScroll: true});
+  } catch(e){}
 }
 const lxxInstalled = () => State.installed.includes(LXX.id);
 let bibleText = LS.get('bibleText', 'web');           // which text the reader shows for the OT
@@ -534,9 +554,7 @@ function hebrewPsalm(n){
   n = +n;
   if (n <= 8 || n >= 148) return String(n);
   if (n === 9)   return '9–10';
-  if (n <= 112)  return String(n + 1);
-  if (n === 113) return '114–115';
-  if (n <= 115)  return '116';
+  // LXX2012 keeps Hebrew 114, 115 and 116 as three separate psalms
   if (n <= 145)  return String(n + 1);
   return '147';
 }
@@ -3652,9 +3670,6 @@ function greekPsalm(n){
   n = +n;
   if (n <= 9 || n >= 148) return n;
   if (n === 10) return 9;
-  if (n <= 113) return n - 1;
-  if (n === 114 || n === 115) return 113;
-  if (n === 116) return 114;
   if (n <= 146) return n - 1;
   return 146;
 }
