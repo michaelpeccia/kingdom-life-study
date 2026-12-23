@@ -357,7 +357,7 @@ async function renderYear(){
   Y.plans.plans.forEach(pl => {
     const btn = mk('button', 'year-plan' + (pl.id === p.plan ? ' on' : ''));
     btn.append(mk('b', null, pl.title), mk('i', null, pl.sub));
-    btn.onclick = async () => { const q = prefs(); q.plan = pl.id; savePrefs(q); await load(); renderYear(); schedule(); };
+    btn.onclick = async () => { const q = prefs(); q.plan = pl.id; savePrefs(q); await load(); renderYear(); schedule(); widgetPlan(); };
     seg.append(btn);
   });
   host.append(seg);
@@ -405,6 +405,11 @@ async function renderYear(){
 
   host.append(mk('h3', 'rule', 'Daily reminder'));
   host.append(reminderPanel());
+
+  if (widgets()){
+    host.append(mk('h3', 'rule', 'Home screen widgets'));
+    host.append(widgetPanel());
+  }
 
   host.append(mk('p', 'hint year-about',
     'Months follow the first crescent sighted from ' + ((Y.cal.place && Y.cal.place.name) || 'Jerusalem') +
@@ -501,6 +506,52 @@ function listen(){
   });
 }
 
+/* ── home screen widgets (Android app only) ───────────────────────────────
+   The widgets themselves are native, in app/native-android. They read
+   widget/PLAN.json, which pipeline/build_widget_feed.js writes on every push.
+   Here the app only tells them which plan to follow, offers to place one, and
+   opens the day someone tapped. An older APK has no KLWidgets, so all of this
+   stays out of sight there and in a browser. */
+function widgets(){
+  const C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return null;
+  return (C.Plugins && C.Plugins.KLWidgets) || null;
+}
+function widgetPlan(){
+  const w = widgets();
+  if (w) Promise.resolve(w.setPlan({plan: prefs().plan})).catch(() => {});
+}
+async function widgetTap(){
+  const w = widgets();
+  if (!w) return;
+  try {
+    const {id} = await w.takeOpen();
+    if (!id) return;
+    await appReady();
+    if (!await openFromId(id)){ renderYear(); K().go('year'); }
+  } catch(e){ console.warn('widget tap', e); }
+}
+function widgetPanel(){
+  const wrap = mk('div', 'year-remind');
+  wrap.append(mk('p', 'hint', 'Put today\'s verse or devotional on your home screen. They follow the plan you picked above and change every day. Press and hold a widget to resize it.'));
+  const row = mk('div', 'topic-tools');
+  [['verse', 'Add verse widget'], ['devotional', 'Add devotional widget']].forEach(([kind, label]) => {
+    const btn = mk('button', 'go', label);
+    btn.onclick = async () => {
+      let ok = false;
+      try { ok = (await widgets().pin({kind})).ok; } catch(e){}
+      if (!ok) say('Press and hold your home screen, tap Widgets, then Kingdom Life Study');
+    };
+    row.append(btn);
+  });
+  wrap.append(row);
+  return wrap;
+}
+async function appReady(){
+  for (let i = 0; i < 40 && !(K().State && K().State.view); i++)
+    await new Promise(r => setTimeout(r, 250));
+}
+
 /* ── More from Kingdom Life ───────────────────────────────────────────── */
 async function renderApps(){
   const host = $id('apps-list');
@@ -554,20 +605,23 @@ async function start(){
   if (!live) return;
   listen();
   schedule();
+  widgetPlan();
+  widgetTap();
+  const kw = widgets();
+  if (kw && kw.addListener) kw.addListener('open', widgetTap);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schedule(); });
   // A shared day or a tapped reminder: wait for the app to finish starting,
   // then open the day over whatever screen it landed on.
   const h = BOOT_HASH.replace(/^#topic\//, '');
   if (/^yr-/.test(h)){
-    for (let i = 0; i < 40 && !(K().State && K().State.view); i++)
-      await new Promise(r => setTimeout(r, 250));
+    await appReady();
     openFromId(h);
   }
 }
 
 window.renderYear = renderYear;
 window.renderApps = renderApps;
-window.YearDevotional = {bdate, dayNum, openDay, schedule, resolve, load, yearOf};
+window.YearDevotional = {bdate, dayNum, openDay, schedule, resolve, load, yearOf, topicId};
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 300));
 else setTimeout(start, 300);
