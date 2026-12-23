@@ -2306,7 +2306,17 @@ const Members = {
     catch(e){ if (e.status === 401) this.member = false; }
     return !!this.member;
   },
-  async signOut(){ try { await this.call('/auth/logout', {method: 'POST'}); } catch(e){} this.token = ''; this.member = false; }
+  /* The Apocrypha audio plays in a normal audio player, which can't send the
+     sign-in token, so subscribers get a pass that works for a few hours. */
+  pass: null,
+  async audioPass(){
+    if (this.pass && this.pass.until > Date.now() + 1800000) return this.pass.pass;
+    if (!this.token) throw new Error('Sign in to listen to the Apocrypha.');
+    const d = await this.call('/apocrypha/audio-pass');
+    this.pass = {pass: d.pass, until: d.expires * 1000};
+    return d.pass;
+  },
+  async signOut(){ this.pass = null;  try { await this.call('/auth/logout', {method: 'POST'}); } catch(e){} this.token = ''; this.member = false; }
 };
 
 /* The sheet shown on anything locked. It signs people in, or tells a signed-in
@@ -3119,6 +3129,15 @@ const VOICES = [
   { id:'williams', name:'David Williams', base: AUDIO_HOST + '/web',
     about:'A human narrator (public domain). He reads the traditional WEB, so you will hear “LORD” and “Jesus.”' },
 ];
+/* The Septuagint and the Apocrypha have one reading each, in the Kingdom Life
+   voice. The Septuagint sits with the other public audio. The Apocrypha comes
+   from the members server, which only plays it with a pass (Members.audioPass). */
+const LXX_VOICE  = { id:'lxx',  name:'Kingdom Life voice', base: AUDIO_HOST + '/lxx', of:'Septuagint (LXX2012)' };
+const APOC_VOICE = { id:'apoc', name:'Kingdom Life voice', base: 'https://members.kingdom-life-ministry.com/apocrypha/audio',
+                     of:'Apocrypha (LXX2012)', members: true };
+/* The reading that goes with the text the reader is showing for this book. */
+const voiceFor = book => APOC_NAMES.has(book) ? APOC_VOICE
+  : bibleText === 'lxx' && lxxHas(book) ? LXX_VOICE : audioVoice;
 const voiceById = id => VOICES.find(v => v.id === id) || VOICES[0];
 let audioVoice = voiceById(LS.get('audioVoice', VOICES[0].id));
 const voiceKey = (name, v = audioVoice) => v.id === 'williams' ? name : `${name}.${v.id}`;
@@ -3131,6 +3150,13 @@ const Bible = {
   saved: LS.get(voiceKey('audioSaved'), {}),     // book -> true when every chapter is on the device
   busy: {},                                      // voice:book -> true while a download runs
 };
+/* Bible.index and Bible.saved belong to the chosen WEB voice; the Septuagint
+   and Apocrypha readings keep their own. */
+const otherIndex = {}, otherSaved = {};
+const indexOf = v => v === audioVoice ? Bible.index
+  : (otherIndex[v.id] !== undefined ? otherIndex[v.id] : (otherIndex[v.id] = LS.get(voiceKey('audioIndex', v), null)));
+const savedOf = v => v === audioVoice ? Bible.saved
+  : (otherSaved[v.id] || (otherSaved[v.id] = LS.get(voiceKey('audioSaved', v), {})));
 
 /* ── the names on screen ──────────────────────────────────────────────────
    The installed text has the restored names. "Traditional" shows the names
@@ -3294,24 +3320,25 @@ const AudioDB = (() => {
   };
 })();
 
-async function loadAudioIndex(){
+async function loadAudioIndex(v = audioVoice){
   try {
-    const v = audioVoice;
     const r = await fetch(v.base + '/index.json', {cache:'no-store'});
-    if (!r.ok) return Bible.index;
+    if (!r.ok) return indexOf(v);
     const d = await r.json();
     if (d && d.books){
       LS.set(voiceKey('audioIndex', v), d);
       if (v === audioVoice) Bible.index = d;
+      else if (v === LXX_VOICE || v === APOC_VOICE) otherIndex[v.id] = d;
     }
   } catch(e){ /* offline: keep the last good copy */ }
-  return Bible.index;
+  return indexOf(v);
 }
 
 /* true / false when the index says, null when there is no index yet */
-function hasAudio(book){
-  if (!Bible.index || !Bible.index.books) return null;
-  return !!Bible.index.books[book];
+function hasAudio(book, v = voiceFor(book)){
+  const i = indexOf(v);
+  if (!i || !i.books) return null;
+  return !!i.books[book];
 }
 
 async function bibleBooks(){
@@ -3323,8 +3350,12 @@ async function bibleBooks(){
 
 /* ── book list ── */
 async function renderBible(){
-  const box = $('#bible-body'); box.innerHTML = '';
+  const box = $('#bible-body');
+  const turn = renderBible.turn = (renderBible.turn || 0) + 1;
   const books = await bibleBooks();
+  if (bibleText === 'lxx' && lxxInstalled()) await loadLxx();
+  if (turn !== renderBible.turn) return;        // a newer draw is on its way
+  box.innerHTML = '';
   if (!books){
     box.append(el('p','lede',
       'The Bible reads from the World English Bible text stored on your device. ' +
@@ -3341,7 +3372,10 @@ async function renderBible(){
     box.append(c);
     return;
   }
-  loadAudioIndex().then(() => { if (State.view === 'bible') paintAudioBadges(); });
+  const badges = () => { if (State.view === 'bible') paintAudioBadges(); };
+  loadAudioIndex().then(badges);
+  if (bibleText === 'lxx') loadAudioIndex(LXX_VOICE).then(badges);
+  if (Members.token) loadAudioIndex(APOC_VOICE).then(badges);
 
   const last = LS.get('bibleLast', null);
   if (last && books.some(b => b.name === last.book)){
@@ -3375,13 +3409,15 @@ function paintAudioBadges(){
   $$('#bible-body .bible-books button').forEach(b => {
     const name = b.dataset.book;
     b.classList.toggle('has-audio', hasAudio(name) === true);
-    b.classList.toggle('saved', !!Bible.saved[name]);
+    b.classList.toggle('saved', !!savedOf(voiceFor(name))[name]);
   });
 }
 
 async function bibleChapterSheet(book){
   const books = await bibleBooks(); if (!books) return;
   const info = books.find(b => b.name === book); if (!info) return;
+  if (bibleText === 'lxx' && lxxInstalled()) await loadLxx();
+  if (voiceFor(book) === LXX_VOICE) info.chapters = Object.keys(lxxCache.books[book]).length;
   if (info.chapters === 1) return openBibleChapter(book, 1);
   sheet(book, body => {
     const g = el('div','grid');
@@ -3429,8 +3465,9 @@ async function openBibleChapter(book, chNum, opts={}){
     (book === 'Psalms' ? ' Psalms use the Greek numbers; the Hebrew number is shown beside them.' : '')));
   else if (isOT && bibleText === 'lxx' && lxxCache)
     box.append(el('p','hint lxx-note', `The Septuagint download has no ${book}, so this is the World English Bible.`));
-  if (lxx) box.append(el('p','hint', 'Audio follows the World English Bible. Switch to WEB to listen.'));
-  else { box.append(playerBar()); box.append(voiceRow()); }
+  box.append(playerBar());
+  if (!lxx) box.append(voiceRow());
+  else if (!indexOf(LXX_VOICE)) loadAudioIndex(LXX_VOICE).then(paintPlayer);
 
   const tools = el('div','bible-tools');
   const find = el('button','ghost','🔍 Search the Bible');
@@ -3473,7 +3510,7 @@ async function openBibleChapter(book, chNum, opts={}){
   nb.disabled = !next; nb.onclick = () => next && openBibleChapter(next[0], next[1]);
   nav.append(pb, nb);
   box.append(nav);
-  if (!lxx && hasAudio(book) !== false) box.append(audioSaveRow(book, total));
+  if (hasAudio(book) !== false) box.append(audioSaveRow(book, total));
 
   $('#prev-ch').disabled = !prev;
   $('#next-ch').disabled = !next;
@@ -3489,7 +3526,7 @@ async function openBibleChapter(book, chNum, opts={}){
   }
 
   // if a chapter was playing, keep listening on the one just opened
-  if (!lxx && (opts.play || Player.playing())) playChapter(book, chNum);
+  if (opts.play || Player.playing()) playChapter(book, chNum);
   else paintPlayer();
 }
 
@@ -3515,7 +3552,15 @@ async function apocFromDevice(book){
   return null;
 }
 async function apocWipe(){
-  for (const [b] of APOC_BOOKS){ delete apocCache[b]; try { await DB.del(apocKey(b)); } catch(e){} }
+  if (Player.voice === APOC_VOICE && Player.audio) Player.audio.pause();
+  const saved = savedOf(APOC_VOICE);
+  for (const [b, n] of APOC_BOOKS){
+    delete apocCache[b]; try { await DB.del(apocKey(b)); } catch(e){}
+    // a book whose download was stopped part way has chapters but no "saved" mark
+    for (let c = 1; c <= n; c++){ try { await AudioDB.del(chapterKey(bookSlug(b), c, APOC_VOICE)); } catch(e){} }
+    delete saved[b];
+  }
+  LS.set(voiceKey('audioSaved', APOC_VOICE), saved);
 }
 function apocMarkedBooks(){
   const ids = new Set([...State.marks.bookmarks.map(m => m.book),
@@ -3576,6 +3621,7 @@ function apocChapterSheet(book){
       g.append(b);
     }
     body.append(g);
+    if (hasAudio(book)) body.append(audioSaveRow(book, n));
   });
 }
 
@@ -3594,6 +3640,11 @@ async function openApocChapter(book, chNum, opts = {}){
   box.append(el('p','kicker', APOC_TITLE));
   box.append(el('h2','chapter', `${book} ${chNum}`));
   box.append(el('p','hint lxx-note', APOC_NOTE));
+  box.append(playerBar());
+  if (navigator.onLine !== false && Members.token){
+    Members.audioPass().catch(() => {});        // ready before they tap play
+    if (!indexOf(APOC_VOICE)) loadAudioIndex(APOC_VOICE).then(paintPlayer);
+  }
   const tools = el('div','bible-tools');
   const mine = el('button','ghost','❏ My marks');
   mine.onclick = () => { renderMarks(); go('marks'); };
@@ -3631,6 +3682,7 @@ async function openApocChapter(book, chNum, opts = {}){
   nb.disabled = !next; nb.onclick = () => next && openApocChapter(next[0], next[1]);
   nav.append(pb, nb);
   box.append(nav);
+  if (hasAudio(book) !== false) box.append(audioSaveRow(book, total));
   $('#prev-ch').disabled = !prev;
   $('#next-ch').disabled = !next;
   $('#prev-num').textContent = prev ? prev[1] : '';
@@ -3641,7 +3693,8 @@ async function openApocChapter(book, chNum, opts = {}){
     const n = box.querySelector(`.verse[data-v="${opts.verse}"]`);
     if (n) setTimeout(() => { n.scrollIntoView({block:'center'}); n.classList.add('found'); }, 60);
   }
-  paintPlayer();
+  if (opts.play || Player.playing()) playChapter(book, chNum);
+  else paintPlayer();
 }
 
 /* WEB / Septuagint switch, shown on Old Testament chapters */
@@ -3681,6 +3734,8 @@ function greekPsalm(n){
 const Player = {
   audio: null, book: null, chapter: null, url: null,
   playing(){ return !!(this.audio && !this.audio.paused && !this.audio.ended); },
+  /* is the chapter it holds the one on screen, in the same text and voice? */
+  here(){ return !!Bible.book && this.book === Bible.book && this.chapter === Bible.chapter && this.voice === voiceFor(Bible.book); },
 };
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 
@@ -3694,13 +3749,15 @@ function playerEl(){
   a.addEventListener('pause', paintPlayer);
   a.addEventListener('loadedmetadata', () => { a.playbackRate = LS.get('audioSpeed', 1); paintPlayer(); });
   a.addEventListener('ended', () => {
-    const n = Bible.book === Player.book && Bible.chapter === Player.chapter ? Bible.next : null;
+    const n = Player.here() ? Bible.next : null;
     if (n && State.view === 'bibleread') openBibleChapter(n[0], n[1], {play:true});
     else if (n) playChapter(n[0], n[1]);
     else paintPlayer();
   });
   a.addEventListener('error', () => {
     if (!Player.book) return;
+    Members.pass = null;                         // a worn-out pass gets replaced on the next try
+    Player.chapter = null;                       // so tapping play loads it again
     toast(navigator.onLine === false
       ? 'No signal. Save this book to your device to listen offline.'
       : 'That chapter’s audio could not be loaded right now');
@@ -3711,27 +3768,37 @@ function playerEl(){
   return a;
 }
 
-async function chapterSrc(book, ch, v = audioVoice){
+async function audioUrl(v, slug, ch){
+  const u = `${v.base}/${slug}/${ch}.mp3`;
+  return v.members ? `${u}?pass=${encodeURIComponent(await Members.audioPass())}` : u;
+}
+async function chapterSrc(book, ch, v = voiceFor(book)){
   try {
     const blob = await AudioDB.get(chapterKey(bookSlug(book), ch, v));
     if (blob) return {url: URL.createObjectURL(blob), local: true};
   } catch(e){}
-  return {url: `${v.base}/${bookSlug(book)}/${ch}.mp3`, local: false};
+  return {url: await audioUrl(v, bookSlug(book), ch), local: false};
 }
 
 async function playChapter(book, ch){
-  const a = playerEl();
-  if (Player.book !== book || Player.chapter !== ch || Player.voice !== audioVoice){
+  const a = playerEl(), voice = voiceFor(book);
+  if (hasAudio(book, voice) === false){ a.pause(); return paintPlayer(); }
+  if (Player.book !== book || Player.chapter !== ch || Player.voice !== voice){
+    let src;
+    try { src = await chapterSrc(book, ch, voice); }
+    catch(e){
+      a.pause(); paintPlayer();
+      return toast(navigator.onLine === false ? 'No signal. Save this book to your device to listen offline.' : e.message);
+    }
     if (Player.url && Player.url.startsWith('blob:')) URL.revokeObjectURL(Player.url);
-    const src = await chapterSrc(book, ch);
-    Player.book = book; Player.chapter = ch; Player.voice = audioVoice; Player.url = src.url;
+    Player.book = book; Player.chapter = ch; Player.voice = voice; Player.url = src.url;
     a.src = src.url;
   }
   try { await a.play(); } catch(e){ /* the error handler explains */ }
   if ('mediaSession' in navigator){
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `${book} ${ch}`, artist: `World English Bible · ${audioVoice.name}`, album: 'Kingdom Life Study',
+        title: `${book} ${ch}`, artist: `${voice.of || 'World English Bible'} · ${voice.name}`, album: 'Kingdom Life Study',
         artwork: [{src:'icons/icon-512.png', sizes:'512x512', type:'image/png'}],
       });
     } catch(e){}
@@ -3743,8 +3810,7 @@ function mediaSession(){
   if (!('mediaSession' in navigator)) return;
   const ms = navigator.mediaSession;
   const step = dir => {
-    const target = Bible.book === Player.book && Bible.chapter === Player.chapter
-      ? (dir > 0 ? Bible.next : Bible.prev) : null;
+    const target = Player.here() ? (dir > 0 ? Bible.next : Bible.prev) : null;
     if (!target) return;
     if (State.view === 'bibleread') openBibleChapter(target[0], target[1], {play:true});
     else playChapter(target[0], target[1]);
@@ -3771,7 +3837,7 @@ function playerBar(){
   const play = el('button','pl-play','▶');
   play.setAttribute('aria-label','Play');
   play.onclick = () => {
-    const mine = Player.book === Bible.book && Player.chapter === Bible.chapter;
+    const mine = Player.here();
     if (mine && Player.playing()) Player.audio.pause();
     else playChapter(Bible.book, Bible.chapter);
   };
@@ -3804,7 +3870,7 @@ function playerBar(){
 function paintPlayer(){
   const bar = $('#player'); if (!bar) return;
   const a = Player.audio;
-  const mine = a && Player.book === Bible.book && Player.chapter === Bible.chapter;
+  const mine = a && Player.here();
   const playing = mine && Player.playing();
   const playBtn = $('.pl-play', bar);
   playBtn.textContent = playing ? '❚❚' : '▶';
@@ -3822,7 +3888,7 @@ function paintPlayer(){
   } else if (mine && playing){
     label.textContent = 'Loading…';
   } else {
-    label.textContent = Bible.saved[Bible.book] ? 'Listen (saved on this device)' : 'Listen to this chapter';
+    label.textContent = savedOf(voiceFor(Bible.book))[Bible.book] ? 'Listen (saved on this device)' : 'Listen to this chapter';
     seek.value = 0;
   }
 }
@@ -3845,7 +3911,7 @@ function voiceSheet(){
       const o = el('button','voice-opt' + (v === audioVoice ? ' on' : ''));
       o.append(el('b', null, v.name), el('span', null, v.about));
       o.onclick = () => {
-        const wasPlaying = Player.playing() && Player.book === Bible.book && Player.chapter === Bible.chapter;
+        const wasPlaying = Player.playing() && Player.here();
         closeSheet();
         if (v === audioVoice) return;
         setVoice(v.id);
@@ -3896,14 +3962,15 @@ function rerenderBibleText(){
 /* ── saving a book's audio for offline ── */
 function audioSaveRow(book, chapters){
   const row = el('div','audio-save');
-  const info = Bible.index && Bible.index.books && Bible.index.books[book];
+  const v = voiceFor(book), idx = indexOf(v);
+  const info = idx && idx.books && idx.books[book];
   const size = info && info.bytes ? ` · ${(info.bytes/1048576).toFixed(0)} MB` : '';
   const txt = el('p','hint');
   const btn = el('button','wide-btn');
-  const busyKey = () => `${audioVoice.id}:${book}`;
+  const busyKey = () => `${v.id}:${book}`;
   const paint = () => {
     if (Bible.busy[busyKey()]) return;
-    if (Bible.saved[book]){
+    if (savedOf(v)[book]){
       txt.textContent = 'This book’s audio is saved on this device and plays with no signal.';
       btn.textContent = 'Remove saved audio';
       btn.onclick = () => removeBookAudio(book, chapters, () => { paint(); paintAudioBadges(); });
@@ -3920,7 +3987,7 @@ function audioSaveRow(book, chapters){
 }
 
 async function saveBookAudio(book, chapters, btn, done){
-  const v = audioVoice, busyKey = `${v.id}:${book}`;
+  const v = voiceFor(book), busyKey = `${v.id}:${book}`;
   if (Bible.busy[busyKey]) return;
   Bible.busy[busyKey] = true;
   btn.disabled = true;
@@ -3931,14 +3998,13 @@ async function saveBookAudio(book, chapters, btn, done){
       btn.textContent = `Saving ${c} of ${chapters}…`;
       const key = chapterKey(slug, c, v);
       if (await AudioDB.get(key)) continue;   // a stopped download picks up where it left off
-      const r = await fetch(`${v.base}/${slug}/${c}.mp3`);
+      const r = await fetch(await audioUrl(v, slug, c));
       if (!r.ok) throw new Error(`chapter ${c} (HTTP ${r.status})`);
       await AudioDB.put(key, await r.blob());
     }
-    const saved = LS.get(voiceKey('audioSaved', v), {});
+    const saved = v === audioVoice || v.of ? savedOf(v) : LS.get(voiceKey('audioSaved', v), {});
     saved[book] = true; LS.set(voiceKey('audioSaved', v), saved);
-    if (v === audioVoice) Bible.saved = saved;
-    toast(`${book} audio saved for offline (${v.name})`);
+    toast(`${book} audio saved for offline (${v.of || v.name})`);
   } catch(e){
     toast('Saving stopped at ' + (e.message || 'a chapter') + '. Tap again to finish.');
   } finally {
@@ -3949,9 +4015,9 @@ async function saveBookAudio(book, chapters, btn, done){
 }
 
 async function removeBookAudio(book, chapters, done){
-  const slug = bookSlug(book);
-  for (let c = 1; c <= chapters; c++){ try { await AudioDB.del(chapterKey(slug, c)); } catch(e){} }
-  delete Bible.saved[book]; LS.set(voiceKey('audioSaved'), Bible.saved);
+  const slug = bookSlug(book), v = voiceFor(book), saved = savedOf(v);
+  for (let c = 1; c <= chapters; c++){ try { await AudioDB.del(chapterKey(slug, c, v)); } catch(e){} }
+  delete saved[book]; LS.set(voiceKey('audioSaved', v), saved);
   toast('Saved audio removed');
   done();
 }
