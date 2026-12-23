@@ -533,7 +533,7 @@ async function widgetTap(){
 }
 function widgetPanel(){
   const wrap = mk('div', 'year-remind');
-  wrap.append(mk('p', 'hint', 'Put today\'s verse or devotional on your home screen. They follow the plan you picked above and change every day. Press and hold a widget to resize it.'));
+  wrap.append(mk('p', 'hint', 'Put today\'s verse or devotional on your home screen. They follow the plan you picked above and change every day. Press and hold a widget to resize it or change its look.'));
   const row = mk('div', 'topic-tools');
   [['verse', 'Add verse widget'], ['devotional', 'Add devotional widget']].forEach(([kind, label]) => {
     const btn = mk('button', 'go', label);
@@ -544,6 +544,12 @@ function widgetPanel(){
     };
     row.append(btn);
   });
+  // Text size, background, see-through and font. Older APKs don't have the screen.
+  if (typeof widgets().customize === 'function'){
+    const look = mk('button', 'go', 'Change widget look');
+    look.onclick = () => Promise.resolve(widgets().customize()).catch(() => {});
+    row.append(look);
+  }
   wrap.append(row);
   return wrap;
 }
