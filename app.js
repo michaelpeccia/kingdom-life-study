@@ -443,7 +443,7 @@ function setTitle(view){
    a rebuild replaces it, and anything hand-added to it is lost. A study whose
    id is not listed below still shows up, under "More studies" at the end. */
 const MINISTRY = {
-  youtube:   'https://www.youtube.com/@MichaelBenYahKingdomLife777',
+  youtube:   'https://www.youtube.com/@kingdomlifeministry777',
   // The uploads player needs the channel ID, not the handle. Fill this in with
   // the UC… id and the YouTube panel switches from a link card to a real
   // in-app player. Leave it empty and the card is shown instead.
