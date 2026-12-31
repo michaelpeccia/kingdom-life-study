@@ -576,7 +576,7 @@ const TOPIC_SECTIONS = [
   ['The Sabbath',                  ['the-seventh-day', 'sabbath-fire-and-food', 'when-does-the-day-begin']],
   ['Appointed Times',              ['the-sabbath', 'the-seven-feasts', 'passover', 'unleavened-bread', 'firstfruits', 'shavuot', 'yom-teruah', 'the-day-of-atonement', 'the-feast-of-tabernacles']],
   ['Feasts of Remembrance',        ['why-was-yahshua-at-hanukkah']],
-  ['Set Apart Living',             ['why-we-dont-eat-pig', 'tithe', 'walk-by-the-spirit']],
+  ['Set Apart Living',             ['why-we-dont-eat-pig', 'tithe', 'walk-by-the-spirit', 'always-learning-never-arriving']],
   ['Prophecy and Revelation',             ['we-do-not-go-up', 'heaven-comes-to-earth', 'the-resurrection-our-glorified-bodies', 'two-witnesses-and-the-144000', 'the-second-exodus', 'end-time-deceptions', 'seals-trumpets-and-bowls']],
   ['Unholy Days',             ['halloween', 'christmas', 'new-years-day']],
   ['Spiritual Warfare',            ['armor-of-elohim', 'chaos-monsters-in-scripture', 'the-jezebel-spirit']],
